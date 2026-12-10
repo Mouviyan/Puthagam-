@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed"><title>PUTHAGAM — Your community bookshelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">A community bookshelf that keeps good stories moving <span>•</span> Built for readers</div>
+<header class="topbar">
+ <a class="brand" href="#/home"><span class="brand-icon">ப</span><span>PUTHAGAM<small>THE COMMUNITY BOOKSHELF</small></span></a>
+ <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+ <nav id="mainNav">
+  <a href="#/home" data-nav="home">Home</a><a href="#/explore" data-nav="explore">Explore books</a>
+  <a href="#/rentals" data-nav="rentals">Rent</a><a href="#/sell" data-nav="sell">Sell a book</a>
+ </nav>
+ <div class="top-actions"><a class="header-link" href="#/wishlist">♡ <span id="wishCount">0</span></a><a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a><a class="account-link" id="accountLink" href="#/account">Sign in</a></div>
+</header>
+<main id="app" aria-live="polite"><div class="loading">Opening your bookshelf…</div></main>
+<footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/home"><span class="brand-icon">ப</span><span>PUTHAGAM<small>THE COMMUNITY BOOKSHELF</small></span></a><p>Read more. Spend less. Pass stories forward.</p></div><div><b>Explore</b><a href="#/explore">All books</a><a href="#/rentals">My rentals</a><a href="#/sell">Sell a book</a></div><div><b>Help</b><a href="#/account">My account</a><a href="#/help">How it works</a><a href="#/admin">Admin demo</a></div></div><div class="footer-bottom">© 2026 PUTHAGAM · A working demonstration model <span>Made for readers</span></div></footer>
+<div class="toast" id="toast"></div><div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalBody"></div></section></div>
+<script type="module" src="app.js"></script>
+</body></html>
