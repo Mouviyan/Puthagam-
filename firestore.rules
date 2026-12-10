@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    match /books/{bookId} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+    match /users/{uid} {
+      allow read, create, update: if owns(uid);
+      allow delete: if false;
+      match /{subcollection}/{docId} {
+        allow read, create, update, delete: if owns(uid);
+      }
+    }
+    match /requests/{requestId} {
+      allow create: if signedIn() && request.resource.data.userUid == request.auth.uid;
+      allow read: if signedIn() && resource.data.userUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+    match /orders/{orderId} {
+      allow create: if signedIn() && request.resource.data.userUid == request.auth.uid;
+      allow read: if signedIn() && resource.data.userUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

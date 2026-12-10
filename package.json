@@ -1,0 +1,8 @@
+{
+  "name": "puthagam-model",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PUTHAGAM responsive book rental, buying and selling model",
+  "scripts": {"start": "firebase emulators:start --only hosting", "deploy": "firebase deploy"},
+  "devDependencies": {"firebase-tools": "^14.0.0"}
+}
