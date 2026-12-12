@@ -1,0 +1,16 @@
+{
+  "name": "PUTHAGAM",
+  "short_name": "PUTHAGAM",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171719",
+  "theme_color": "#171719",
+  "icons": [
+    {
+      "src": "puthagam-logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
