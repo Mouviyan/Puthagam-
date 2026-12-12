@@ -214,3 +214,7 @@ button{cursor:pointer}
 .container{padding:35px 18px}
 .panel{padding:15px}
 }
+
+/* Official PUTHAGAM logo */
+.brand-logo{width:46px;height:46px;display:block;object-fit:cover;border-radius:12px;background:#171719;box-shadow:0 2px 9px #17171922}
+.footer-brand .brand-logo{width:42px;height:42px}
