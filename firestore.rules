@@ -5,8 +5,7 @@ service cloud.firestore {
     function owns(uid) { return signedIn() && request.auth.uid == uid; }
     function admin() {
       return signedIn()
-        && request.auth.token.email == 's.mouviyan@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email == 's.mouviyan@gmail.com';
     }
 
     match /books/{bookId} {
