@@ -231,3 +231,31 @@ button{cursor:pointer}
 .brand-logo{border:1px solid #ef754855;box-shadow:0 3px 12px #d94b4520}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f5b85c;outline-offset:3px}
 ::selection{background:#ffd7b5;color:#292322}
+
+/* Fixes: preserve the original logo artwork and keep book details tidy */
+.brand-logo{object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.footer-brand .brand-logo{width:42px;height:42px;flex:0 0 42px}
+.product-layout{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.product-cover{height:420px;min-width:0;padding:24px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.product-cover>img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;padding:0!important;margin:auto}
+.product-cover .cover-fallback{box-sizing:border-box;max-width:100%;max-height:100%;width:220px;height:320px;flex:0 1 auto}
+.product-details{min-width:0}
+.product-details h1{font-size:clamp(27px,3.4vw,38px);line-height:1.16;overflow-wrap:anywhere}
+.product-details>p{line-height:1.7}
+.price-row{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.price-row>div{min-width:110px;flex:1;background:#fff1e5;border:1px solid #f0dfd2;border-radius:12px;padding:13px 15px}
+.price-row b{font-size:22px;color:#d94b45}
+.price-row span{display:block;font-size:11px;margin-top:3px}
+.detail-box{background:#fff5ec;border:1px solid #f0dfd2;border-radius:12px;color:#5f514b;padding:16px 18px;line-height:1.9}
+.quantity{flex-wrap:wrap}
+.quantity select{max-width:100%;padding:10px 12px;border:1px solid #f0dfd2;border-radius:8px;background:#fffaf5}
+.product-details .hero-buttons{gap:9px;margin-top:18px}
+.product-details .hero-buttons .btn{flex:1 1 145px;min-width:0}
+.product-details .notice{font-size:11px;line-height:1.65;background:#fff1e5;border-left:3px solid #ef7548;padding:11px 13px;border-radius:0 8px 8px 0}
+@media(max-width:760px){
+ .product-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+ .product-cover{height:300px;padding:18px}
+ .product-cover .cover-fallback{width:170px;height:250px}
+ .product-details h1{font-size:30px}
+ .product-details .hero-buttons .btn{flex:1 1 100%}
+}
