@@ -1,14 +1,14 @@
 
 *{box-sizing:border-box}
-:root{--ink:#24271f;--muted:#777b70;--paper:#fffefa;--cream:#f5f3ed;--green:#315d4c;--deep:#244638;--lime:#e7ecd9;--line:#e8e6dc;--rust:#b96d51;--gold:#d5a85d;--shadow:0 18px 55px #26362912}
+:root{--ink:#292322;--muted:#81756e;--paper:#fffaf5;--cream:#fff1e5;--green:#d94b45;--deep:#242124;--lime:#ffe3c9;--line:#f0dfd2;--rust:#ef7548;--gold:#f5b85c;--shadow:0 18px 55px #26362912}
 
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 
-.announcement{height:30px;background:var(--deep);color:#e9eee7;text-align:center;font-size:10px;letter-spacing:.4px;padding:8px}
-.announcement span{padding:0 10px;color:#b8c99b}
+.announcement{height:30px;background:var(--deep);color:#fff3e8;text-align:center;font-size:10px;letter-spacing:.4px;padding:8px}
+.announcement span{padding:0 10px;color:#f5b85c}
 
 .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 6.5%;border-bottom:1px solid var(--line);background:#fffefa;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:2px}
@@ -38,17 +38,17 @@ button{cursor:pointer}
 .primary:hover{background:var(--deep)}
 .secondary{border-color:#d5d8cc;background:transparent}
 .soft{background:var(--lime);color:var(--deep)}
-.danger{background:#fff0eb;color:#9d4c37;border-color:#f0d3c9}
+.danger{background:#fff0e8;color:#a83b36;border-color:#f3c6b7}
 
-.hero-visual{height:340px;background:#e7e9da;border-radius:48% 48% 7px 7px;position:relative;display:grid;place-items:center;overflow:hidden}
+.hero-visual{height:340px;background:radial-gradient(circle at 72% 22%,#ffd18b 0 17%,transparent 17.5%),linear-gradient(145deg,#ffe5cc,#f8b48c);border-radius:48% 48% 7px 7px;position:relative;display:grid;place-items:center;overflow:hidden}
 .sun{position:absolute;width:210px;height:210px;background:#e8bd85;border-radius:50%;right:12%;top:20px}
 .book-art{position:relative;z-index:1;transform:rotate(-8deg);width:260px}
-.book-art div{height:76px;margin:9px 0;padding:12px 20px;color:white;box-shadow:8px 8px 0 #0001;display:flex;flex-direction:column;justify-content:center}
+.book-art div{height:76px;margin:9px 0;padding:12px 20px;color:white;box-shadow:8px 8px 0 #3a20151a;display:flex;flex-direction:column;justify-content:center}
 .book-art small{font-size:8px;letter-spacing:2px}
 .book-art b{font:700 24px "Playfair Display"}
-.book-art .ba{background:#315d4c;margin-left:18px}
-.book-art .bb{background:#b96d51;margin-left:-10px}
-.book-art .bc{background:#c69a4e;margin-left:24px}
+.book-art .ba{background:#d94b45;margin-left:18px}
+.book-art .bb{background:#ef7548;margin-left:-10px}
+.book-art .bc{background:#f5b85c;margin-left:24px}
 .visual-sticker{position:absolute;right:22px;bottom:20px;background:white;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;text-align:center;color:var(--green);font-size:9px;font-weight:700;z-index:2}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 8%;border-bottom:1px solid var(--line)}
@@ -63,12 +63,12 @@ button{cursor:pointer}
 .section{padding:64px max(7%,calc((100% - 1120px)/2))}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feature{padding:25px;border:1px solid var(--line);min-height:170px}
-.feature .num{color:#a9b39c;font-size:10px}
+.feature .num{color:#e5a18a;font-size:10px}
 .feature .ficon{font-size:24px;color:var(--green);margin:14px 0}
 .feature h3{font:600 19px "Playfair Display";margin:5px 0}
 .feature p{font-size:11px;color:var(--muted);line-height:1.7}
 
-.band{background:#f8f7f1}
+.band{background:#fff5ec}
 .toolbar{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
 .search{flex:1;min-width:220px;display:flex;gap:9px;align-items:center;border:1px solid var(--line);padding:0 13px;background:white;border-radius:5px}
 .search input{border:0;outline:0;padding:13px 0;width:100%;font-size:12px}
@@ -81,9 +81,9 @@ button{cursor:pointer}
 .book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .book-card{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:.2s;position:relative}
 .book-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.cover{height:210px;background:#eef0e7;display:grid;place-items:center;position:relative;overflow:hidden}
+.cover{height:210px;background:#f8e9dc;display:grid;place-items:center;position:relative;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:contain;padding:12px}
-.cover-fallback{width:118px;height:160px;background:var(--cover,#315d4c);color:white;box-shadow:7px 8px 0 #0002;padding:15px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.cover-fallback{width:118px;height:160px;background:var(--cover,#d94b45);color:white;box-shadow:7px 8px 0 #0002;padding:15px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
 .cover-fallback small{font-size:7px;letter-spacing:1.5px}
 .cover-fallback b{font:600 17px/1.15 "Playfair Display"}
 .cover-fallback span{font-size:7px;opacity:.8}
@@ -103,7 +103,7 @@ button{cursor:pointer}
 .side-panel{border:1px solid var(--line);border-radius:7px;padding:17px;height:max-content}
 .side-panel h3{font:600 18px "Playfair Display";margin:5px 0 15px}
 .side-panel a,.side-panel button{display:block;padding:11px 8px;font-size:11px;color:#60685d;border:0;background:none;width:100%;text-align:left;border-radius:4px}
-.side-panel a.active,.side-panel a:hover,.side-panel button:hover{background:#f1f3eb;color:var(--green)}
+.side-panel a.active,.side-panel a:hover,.side-panel button:hover{background:#ffe9d8;color:var(--green)}
 .content-panel{min-width:0}
 .panel{border:1px solid var(--line);border-radius:7px;padding:20px;background:white;margin-bottom:16px}
 .panel h3{font:600 20px "Playfair Display";margin:0 0 15px}
@@ -115,14 +115,14 @@ button{cursor:pointer}
 .full{grid-column:1/-1}
 
 .product-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:42px}
-.product-cover{height:440px;background:#eff0e8;display:grid;place-items:center;border-radius:8px}
+.product-cover{height:440px;background:#f8e9dc;display:grid;place-items:center;border-radius:8px}
 .product-cover .cover-fallback{width:220px;height:320px}
 .product-details h1{font:600 40px "Playfair Display";margin:8px 0}
 .product-details .author{color:var(--muted);font-size:13px}
 .price-row{display:flex;gap:25px;margin:23px 0}
 .price-row b{display:block;color:var(--green);font-size:20px}
 .price-row span{font-size:9px;color:var(--muted)}
-.detail-box{padding:16px;background:#f7f7f1;border-radius:6px;font-size:12px;line-height:1.8;color:#636a5f}
+.detail-box{padding:16px;background:#fff3e8;border-radius:6px;font-size:12px;line-height:1.8;color:#636a5f}
 .quantity{display:flex;gap:10px;align-items:center;margin:16px 0}
 .quantity input{width:90px;padding:11px;border:1px solid var(--line);border-radius:5px}
 
@@ -131,26 +131,26 @@ button{cursor:pointer}
 .data-table th,.data-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .data-table th{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}
 .status{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf1e5;color:#47644d;font-size:9px}
-.status.pending{background:#fff2df;color:#95672d}
-.status.cancelled{background:#f9e9e5;color:#9e5140}
+.status.pending{background:#fff0d7;color:#95602a}
+.status.cancelled{background:#fde8e2;color:#a3483c}
 
-.summary{background:#f7f7f1;border-radius:7px;padding:18px}
+.summary{background:#fff3e8;border-radius:7px;padding:18px}
 .summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:11px}
 .summary-row.total{border-top:1px solid var(--line);font-weight:700;font-size:14px;margin-top:8px;padding-top:15px}
 
-.footer{background:#202c25;color:#f5f5ec;padding:40px 7% 18px}
+.footer{background:#211d20;color:#fff7ef;padding:40px 7% 18px}
 .footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;max-width:1120px;margin:auto}
 .footer-brand{color:white}
-.footer-main p{font-size:11px;color:#b5bdb4}
+.footer-main p{font-size:11px;color:#c8b8ae}
 .footer-main b{display:block;font-size:11px;margin-bottom:12px}
-.footer-main>div:not(:first-child) a{display:block;font-size:10px;color:#b5bdb4;margin:9px 0}
-.footer-bottom{max-width:1120px;margin:30px auto 0;border-top:1px solid #ffffff22;padding-top:15px;font-size:9px;color:#b5bdb4;display:flex;justify-content:space-between}
+.footer-main>div:not(:first-child) a{display:block;font-size:10px;color:#c8b8ae;margin:9px 0}
+.footer-bottom{max-width:1120px;margin:30px auto 0;border-top:1px solid #ffffff22;padding-top:15px;font-size:9px;color:#c8b8ae;display:flex;justify-content:space-between}
 
 .loading{text-align:center;padding:90px;color:var(--muted)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#25382e;color:white;padding:12px 18px;border-radius:5px;font-size:11px;z-index:80;transition:.25s;pointer-events:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#302326;color:white;padding:12px 18px;border-radius:5px;font-size:11px;z-index:80;transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-.modal-backdrop{position:fixed;inset:0;background:#17231dcc;z-index:60;display:grid;place-items:center;padding:20px}
+.modal-backdrop{position:fixed;inset:0;background:#211d20d9;z-index:60;display:grid;place-items:center;padding:20px}
 .modal{width:min(460px,100%);max-height:90vh;overflow:auto;background:white;border-radius:9px;padding:28px;position:relative}
 .modal-close{position:absolute;right:13px;top:10px;border:0;background:none;font-size:25px;color:#777}
 .modal h2{font:600 28px "Playfair Display";margin:4px 0 18px}
@@ -218,3 +218,16 @@ button{cursor:pointer}
 /* Official PUTHAGAM logo */
 .brand-logo{width:46px;height:46px;display:block;object-fit:cover;border-radius:12px;background:#171719;box-shadow:0 2px 9px #17171922}
 .footer-brand .brand-logo{width:42px;height:42px}
+
+/* PUTHAGAM brand polish: charcoal, ivory and book-flame colours */
+:root{color-scheme:light}
+.topbar{background:rgba(255,250,245,.96);backdrop-filter:blur(12px)}
+.account-link,.primary,.chip.active{background:#d94b45;border-color:#d94b45}
+.account-link:hover,.primary:hover{background:#b93636;border-color:#b93636}
+.hero-visual{box-shadow:inset 0 0 0 1px #ffffff80}
+.sun{background:linear-gradient(135deg,#ffd27b,#f28b45)}
+.book-art .ba{background:#d94b45}.book-art .bb{background:#ef7548}.book-art .bc{background:#f5b85c;color:#3b2720}
+.footer{background:#211d20}
+.brand-logo{border:1px solid #ef754855;box-shadow:0 3px 12px #d94b4520}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f5b85c;outline-offset:3px}
+::selection{background:#ffd7b5;color:#292322}
