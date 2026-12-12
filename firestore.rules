@@ -16,7 +16,7 @@ service cloud.firestore {
         allow read, create, update, delete: if owns(uid);
       }
     }
-    match /requests/{requestId} {
+    match /reviews/{reviewId} { allow read: if true; allow create: if signedIn() && request.resource.data.userUid == request.auth.uid && request.resource.data.bookId is string && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5 && request.resource.data.review is string && request.resource.data.review.size() > 0 && request.resource.data.review.size() <= 1000; allow update: if signedIn() && resource.data.userUid == request.auth.uid && request.resource.data.userUid == resource.data.userUid && request.resource.data.bookId == resource.data.bookId && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5 && request.resource.data.review is string && request.resource.data.review.size() > 0 && request.resource.data.review.size() <= 1000; allow delete: if signedIn() && resource.data.userUid == request.auth.uid; }\n    match /requests/{requestId} {
       allow create: if signedIn() && request.resource.data.userUid == request.auth.uid;
       allow read: if signedIn() && resource.data.userUid == request.auth.uid;
       allow update, delete: if false;
