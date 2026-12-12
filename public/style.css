@@ -329,3 +329,54 @@ button{cursor:pointer}
 
 /* Amazon-inspired rating block under the book title */
 .product-details .amazon-detail-rating{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:14px 0 20px;padding:0;max-width:360px}.detail-rating-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.detail-rating-top strong{font-size:22px;line-height:1;color:#29221e;font-weight:700}.detail-rating-top strong small{font-size:11px;font-weight:400;color:#71665e}.detail-rating-top .rating-stars{font-size:19px;color:#e69b25;letter-spacing:1px}.detail-rating-link{font-size:12px;color:#246b83;text-decoration:none}.detail-rating-link:hover{text-decoration:underline;color:#b65b19}.detail-rating-breakdown{width:100%;display:grid;gap:6px;padding:10px 12px;border:1px solid #e9e1d9;border-radius:8px;background:#fffdfa}.detail-rating-line{display:grid;grid-template-columns:48px minmax(90px,1fr) 25px;align-items:center;gap:9px;font-size:11px;color:#62574f}.detail-rating-track{height:11px;background:#eee9e4;border:1px solid #e1d9d1;border-radius:3px;overflow:hidden}.detail-rating-track i{display:block;height:100%;background:#e9a23b;border-radius:2px}.detail-rating-line>span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#82766d}@media(max-width:600px){.product-details .amazon-detail-rating{max-width:100%;width:100%}.detail-rating-breakdown{max-width:100%}}
+
+/* Amazon-inspired order tracking */
+.amazon-tracking-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px;padding:2px 0 14px;border-bottom:1px solid #e8e2dc}
+.amazon-tracking-intro h2{font-size:22px;margin:0 0 5px;color:#29221e}
+.amazon-tracking-intro p{margin:0;color:#756b63;font-size:12px}
+.amazon-tracking-intro>span{font-size:11px;color:#655b53;background:#f4f1ed;border-radius:20px;padding:7px 11px;white-space:nowrap}
+.amazon-order-list{display:grid;gap:17px}
+.amazon-order-card{overflow:hidden;border:1px solid #d9dfe5;border-radius:9px;background:#fff;box-shadow:0 1px 2px #00000008}
+.amazon-order-meta{display:grid;grid-template-columns:1fr 1.15fr 1fr .7fr;gap:14px;padding:14px 18px;background:#f6f7f8;border-bottom:1px solid #e1e5e9}
+.amazon-order-meta>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.amazon-order-meta span{font-size:9px;letter-spacing:.45px;color:#66717b}
+.amazon-order-meta b{font-size:11px;color:#303942;overflow-wrap:anywhere}
+.amazon-order-total{text-align:right}
+.amazon-order-body{padding:20px 18px 17px}
+.amazon-order-book{display:flex;align-items:flex-start;gap:14px;margin-bottom:21px}
+.amazon-order-icon{width:54px;height:62px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #eee2d6;border-radius:5px;background:#fff8f0;font-size:25px}
+.amazon-order-book-info h3{margin:0 0 6px;font-size:15px;font-weight:650;color:#176b83;line-height:1.4}
+.amazon-order-book-info p{margin:3px 0;color:#5f6870;font-size:11px;line-height:1.55}
+.amazon-order-book-info .amazon-order-note{color:#82766d;font-size:10px}
+.amazon-order-status{padding:15px 14px 11px;border:1px solid #e9edf0;border-radius:7px;background:#fcfcfb}
+.amazon-track-current{display:flex;align-items:center;gap:7px;margin-top:14px;color:#48545d;font-size:11px}
+.amazon-track-check{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#287c52;color:white;font-size:11px;font-weight:700}
+.amazon-track-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;gap:4px}
+.amazon-track-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#9aa1a6;font-size:9px}
+.amazon-track-step:before{content:"";position:absolute;top:6px;left:-52%;width:100%;height:3px;background:#dfe3e5;z-index:0}
+.amazon-track-step:first-child:before{display:none}
+.amazon-track-dot{position:relative;z-index:1;width:14px;height:14px;border:2px solid #cbd1d5;border-radius:50%;background:#fff}
+.amazon-track-step.done{color:#39764f}
+.amazon-track-step.done:before{background:#4b9b69}
+.amazon-track-step.done .amazon-track-dot{border-color:#4b9b69;background:#4b9b69;box-shadow:inset 0 0 0 3px #fff}
+.amazon-track-step.current small{font-weight:700;color:#2e6d49}
+.amazon-track-step small{max-width:100%;font-size:9px;line-height:1.35}
+.amazon-track-progress.is-cancelled .amazon-track-step{opacity:.35}
+.amazon-track-cancelled{margin-top:13px;padding:9px 11px;border-radius:5px;background:#fff0ed;color:#a64236;font-size:11px}
+.amazon-order-updated{padding:10px 18px;border-top:1px solid #edf0f2;color:#7b858c;font-size:10px}
+.amazon-empty{text-align:center;padding:48px 18px;border:1px solid #e2e5e8;border-radius:9px;background:#fff}
+.amazon-empty-icon{font-size:38px;margin-bottom:10px}
+.amazon-empty h3{margin:0 0 7px;font-size:18px;color:#29221e}
+.amazon-empty p{margin:0 0 18px;font-size:12px;color:#777}
+@media(max-width:700px){
+ .amazon-order-meta{grid-template-columns:1fr 1fr;gap:12px}
+ .amazon-order-total{text-align:left}
+ .amazon-order-body{padding:15px 12px}
+ .amazon-track-progress{grid-template-columns:1fr;gap:0;padding-left:5px}
+ .amazon-track-step{min-height:34px;display:grid;grid-template-columns:16px 1fr;align-items:center;justify-items:start;text-align:left;gap:10px}
+ .amazon-track-step:before{top:-14px;left:5px;width:3px;height:28px}
+ .amazon-track-step:first-child:before{display:none}
+ .amazon-track-step small{font-size:10px}
+ .amazon-track-dot{width:13px;height:13px}
+ .amazon-order-status{padding:13px 11px}
+}
