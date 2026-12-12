@@ -89,4 +89,19 @@ document.addEventListener('change',e=>{if(e.target.id==='sortBooks'){sortMode=e.
 document.addEventListener('submit',async e=>{if(e.target.id==='reviewForm'){e.preventDefault();if(!requireUser())return;const f=new FormData(e.target),bookId=e.target.dataset.bookId,rating=Number(f.get('rating')),review=String(f.get('review')||'').trim();if(!Number.isInteger(rating)||rating<1||rating>5||!review){toast('Choose a rating and write a review.');return}try{await setDoc(doc(db,'reviews',bookId+'_'+me.uid),{bookId:bookId,userUid:me.uid,userName:me.displayName||me.email.split('@')[0],rating:rating,review:review,createdAt:serverTimestamp()});await refreshData();toast('Your review has been saved');render()}catch(x){toast(err(x))}}if(e.target.id==='authForm'){e.preventDefault();let f=new FormData(e.target),mode=e.submitter?.value||'login';try{if(mode==='register'){let c=await createUserWithEmailAndPassword(auth,f.get('email'),f.get('password'));if(f.get('name'))await updateProfile(c.user,{displayName:f.get('name')})}else await signInWithEmailAndPassword(auth,f.get('email'),f.get('password'));closeModal();await refreshData();toast('Welcome to PUTHAGAM');render()}catch(x){toast(err(x))}}
 if(e.target.id==='sellForm'){e.preventDefault();if(!requireUser())return;let f=new FormData(e.target),file=f.get('cover'),coverUrl='';try{if(file&&file.size){if(file.size>5*1024*1024)throw new Error('Image must be under 5 MB');let r=ref(storage,`book-covers/${me.uid}/${Date.now()}-${file.name.replace(/[^a-z0-9.]/gi,'_')}`);await uploadBytes(r,file);coverUrl=await getDownloadURL(r)}await addDoc(collection(db,'books'),{title:f.get('title'),author:f.get('author'),category:f.get('category'),condition:f.get('condition'),rent:Number(f.get('rent')),price:Number(f.get('price')),description:f.get('description'),coverUrl,ownerUid:me.uid,sellerName:me.displayName||me.email,available:true,createdAt:serverTimestamp()});await refreshData();toast('Your book is now listed');location.hash='#/sell'}catch(x){toast(err(x))}}});
 window.addEventListener('hashchange',render);
-onAuthStateChanged(auth,async u=>{me=u;try{await seedIfNeeded();await refreshData()}catch(e){console.error(e);toast(err(e))}await render()});
+onAuthStateChanged(auth,async u=>{
+ me=u;
+ let startupError=null;
+ const startup=(async()=>{await seedIfNeeded();await refreshData()})();
+ startup.catch(e=>{startupError=e;console.error('PUTHAGAM startup failed:',e)});
+ const timedOut=await Promise.race([startup.then(()=>false).catch(()=>false),new Promise(resolve=>setTimeout(()=>resolve(true),10000))]);
+ if(timedOut){
+  console.warn('PUTHAGAM startup is taking longer than expected.');
+  await render();
+  $('app').insertAdjacentHTML('afterbegin','<div class="container"><div class="notice"><b>Still connecting to PUTHAGAM.</b><br>Bookshelf data is taking longer than expected to load. Check your internet connection and tap Retry.</div><button class="btn primary" onclick="location.reload()">Retry</button></div>');
+  startup.then(()=>render()).catch(e=>{console.error(e);toast(err(e))});
+ }else{
+  if(startupError)toast(err(startupError));
+  await render();
+ }
+});
