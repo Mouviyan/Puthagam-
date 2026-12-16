@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171719">
+<link rel="icon" type="image/jpeg" href="/puthagam-logo.jpg?v=2">
+<link rel="shortcut icon" type="image/jpeg" href="/puthagam-logo.jpg?v=2">
+<link rel="apple-touch-icon" href="/puthagam-logo.jpg?v=2">
+<link rel="manifest" href="manifest.webmanifest"><title>PUTHAGAM — Buy Books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="buy">
+<header class="topbar">
+ <a class="brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a>
+ <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+ <nav id="mainNav">
+  <a href="home.html" data-nav="home">Home</a><a href="buy.html" data-nav="buy">Buy a book</a><a href="rent.html" data-nav="rent">Rent a book</a><a href="sell.html" data-nav="sell">Sell a book</a>
+ </nav>
+ <div class="top-actions"><a class="header-link" href="#/wishlist">♡ <span id="wishCount">0</span></a><a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a><a class="account-link" id="accountLink" href="#/account">Sign in</a></div>
+</header>
+<main id="app" aria-live="polite"><div class="loading">Opening your bookshelf…</div></main>
+<footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a><p>Read more. Spend less. Pass stories forward.</p></div><div><b>Explore</b><a href="buy.html">Buy books</a><a href="rent.html">Rent books</a><a href="sell.html">Sell a book</a></div><div><b>Help</b><a href="#/account">My account</a><a href="#/help">How it works</a><a href="#/admin">Admin</a></div></div><div class="footer-bottom">© 2026 PUTHAGAM · An app by Mouviyan S & K Kathiravan <span>Made for every minds</span></div></footer>
+<div class="toast" id="toast"></div><div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalBody"></div></section></div>
+<script type="module" src="app.js"></script>
+</body></html>
