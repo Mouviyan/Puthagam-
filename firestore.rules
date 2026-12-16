@@ -3,9 +3,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    function owner() { return signedIn() && request.auth.token.email == 's.mouviyan@gmail.com'; }
     function admin() {
-      return signedIn()
-        && request.auth.token.email == 's.mouviyan@gmail.com';
+      return owner() || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)));
+    }
+
+    match /admins/{adminEmail} {
+      allow read: if owner() || (signedIn() && request.auth.token.email == adminEmail);
+      allow create, update, delete: if owner();
     }
 
     match /books/{bookId} {
