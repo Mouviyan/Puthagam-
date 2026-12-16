@@ -411,3 +411,26 @@ button{cursor:pointer}
 .stock-label.out-stock{background:#fdebea;color:#a42d26}
 .stock-unavailable{margin-top:8px;color:#a42d26;font-size:13px;font-weight:700}
 .card-actions button:disabled,.hero-buttons button:disabled{opacity:.48;cursor:not-allowed}
+
+
+/* Dedicated marketplace pages, complete shipment timeline, seller inventory and readable footer */
+.amazon-shipment-event.completed .amazon-event-dot{border-color:#378653;background:#378653;box-shadow:0 0 0 3px #e4f1e7}
+.amazon-shipment-event.completed:not(.latest) b{color:#34764b}
+.amazon-shipment-event.completed:not(.latest):before{background:#4b9b69}
+.amazon-shipment-event.latest{background:#f4faf5;border-radius:8px;padding:10px 10px 19px;margin-left:-8px}
+.amazon-shipment-event.latest .amazon-event-dot{border-color:#378653;background:#378653;box-shadow:0 0 0 4px #e4f1e7}
+.amazon-shipment-event:not(.completed) b{color:#8a918d}
+.payment-option{display:flex;align-items:center;gap:10px;padding:14px 15px;margin:10px 0;border:1px solid #e7dcd2;border-radius:9px;background:#fffdfa;font-size:14px}
+.payment-option input{width:17px;height:17px;accent-color:#d94b45}
+.payment-option input:disabled{opacity:.5}
+.payment-option .muted{margin-left:auto;font-size:12px}
+#paymentForm .btn{width:100%;margin-top:12px}
+.seller-listing-row{gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.seller-listing-row>span{flex:1;min-width:150px;display:flex;flex-direction:column;gap:4px}
+.seller-listing-row label{display:flex;align-items:center;gap:7px;font-size:12px}
+.seller-listing-row input{padding:8px;border:1px solid var(--line);border-radius:6px}
+.footer-main{font-size:15px}
+.footer-main p,.footer-main a{font-size:15px;line-height:1.8}
+.footer-main b{font-size:17px}
+.footer-bottom{font-size:13px;line-height:1.7}
+@media(max-width:760px){.footer-main p,.footer-main a{font-size:14px}.footer-main b{font-size:16px}.footer-bottom{font-size:12px}}
