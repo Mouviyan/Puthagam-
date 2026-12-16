@@ -14,7 +14,14 @@ service cloud.firestore {
         || (signedIn() && request.resource.data.ownerUid == request.auth.uid);
       allow update: if admin()
         || (signedIn() && resource.data.ownerUid == request.auth.uid
-          && request.resource.data.ownerUid == resource.data.ownerUid);
+          && request.resource.data.ownerUid == resource.data.ownerUid)
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available'])
+          && request.resource.data.quantity is int
+          && request.resource.data.quantity >= 0
+          && request.resource.data.available == (request.resource.data.quantity > 0)
+          && ((resource.data.quantity is int && request.resource.data.quantity < resource.data.quantity)
+            || (!('quantity' in resource.data) && request.resource.data.quantity == 0)));
       allow delete: if admin()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
     }
