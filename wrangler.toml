@@ -1,1 +1,8 @@
-name = "puthagam-drive-api"\nmain = "backend/worker.js"\ncompatibility_date = "2026-12-17"\nworkers_dev = true\n\n[vars]\nFIREBASE_PROJECT_ID = "puthagam-fc33b"\nPUTHAGAM_ORIGIN = "https://puthagam.netlify.app"\n
+name = "puthagam-drive-api"
+main = "backend/worker.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "puthagam-fc33b"
+PUTHAGAM_ORIGIN = "https://puthagam.netlify.app"
