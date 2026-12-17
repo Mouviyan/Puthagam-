@@ -1,5 +1,5 @@
 const DEFAULT_SITE_URL = "https://puthagam.netlify.app";
-const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
