@@ -4,7 +4,7 @@ function str(doc, name) { return field(doc, name)?.stringValue || ""; }
 function bool(doc, name) { return field(doc, name)?.booleanValue === true; }
 function timestamp(doc, name) { return field(doc, name)?.timestampValue || ""; }
 async function getGoogleToken() {
-  const form = new URLSearchParams({ client_id: Deno.env.get("GOOGLE_CLIENT_ID") || "", client_secret: Deno.env.get("GOOGLE_CLIENT_SECRET") || "", refresh_token: Deno.env.get("GOOGLE_REFRESH_TOKEN") || "", grant_type: "refresh_token" });
+  const form = new URLSearchParams({ client_id: Netlify.env.get("GOOGLE_CLIENT_ID") || "", client_secret: Netlify.env.get("GOOGLE_CLIENT_SECRET") || "", refresh_token: Netlify.env.get("GOOGLE_REFRESH_TOKEN") || "", grant_type: "refresh_token" });
   const response = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form });
   const data = await response.json();
   if (!response.ok || !data.access_token) throw new Error("Drive connection unavailable.");
@@ -16,9 +16,9 @@ export default async (request) => {
     const authorization = request.headers.get("authorization") || "";
     const idToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
     if (!idToken) return Response.json({ error: "Sign in to preview this book." }, { status: 401 });
-    const apiKey = Deno.env.get("FIREBASE_API_KEY") || "";
-    const projectId = Deno.env.get("FIREBASE_PROJECT_ID") || "";
-    const folderId = Deno.env.get("GOOGLE_DRIVE_FOLDER_ID") || "";
+    const apiKey = Netlify.env.get("FIREBASE_API_KEY") || "";
+    const projectId = Netlify.env.get("FIREBASE_PROJECT_ID") || "";
+    const folderId = Netlify.env.get("GOOGLE_DRIVE_FOLDER_ID") || "";
     if (!apiKey || !projectId || !folderId) return Response.json({ error: "Private preview service is not configured." }, { status: 503 });
     const identityResponse = await fetch(`${FIREBASE_LOOKUP}?key=${encodeURIComponent(apiKey)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken }) });
     const identity = await identityResponse.json();
