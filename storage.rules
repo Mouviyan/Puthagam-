@@ -22,8 +22,7 @@ service firebase.storage {
         && request.resource.size < 50 * 1024 * 1024
         && request.resource.contentType == 'application/pdf'
         && (fileName == 'original.pdf' || fileName == 'preview.pdf');
-      allow read: if admin() || owner(uid)
-        || (fileName == 'preview.pdf' && activePreviewMember());
+      allow read: if true;
       allow delete: if admin() || owner(uid);
     }
   }
