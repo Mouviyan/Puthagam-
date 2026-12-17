@@ -992,3 +992,8 @@ button,.btn,a{-webkit-tap-highlight-color:transparent}
   .top-actions .account-link:after{content:"Log in";font-size:9px}
 }
 
+
+/* Digital publishing subscription banner */
+.subscription-banner{background:linear-gradient(120deg,#f6e9d9,#f1d8c5);border:1px solid #d7bda9;padding:24px;margin-bottom:18px}.subscription-banner h2{margin:8px 0;font-family:'Playfair Display',serif}.subscription-banner p{max-width:760px}.subscription-banner b{display:inline-block;margin:8px 0;color:var(--brand-red)}
+:root[data-theme="dark"] .subscription-banner{background:linear-gradient(120deg,#302522,#382a26);border-color:#655047;color:#f3ebe5}
+@media(max-width:760px){.subscription-banner{padding:18px}}
