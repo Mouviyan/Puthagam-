@@ -602,20 +602,7 @@ button{cursor:pointer}
  .card-actions button{font-size:11px;padding:9px 5px}
  .product-cover{min-height:280px;max-height:360px}
 }
-@media(prefers-color-scheme:dark){
- :root{--ink:#f2e9e2;--muted:#c0b1a7;--paper:#171516;--cream:#27201e;--deep:#100f10;--line:#493b35;--brand-red:#e16a60;--peach:#503a32;--rust:#ef8965;--gold:#f5c46e;--shadow:0 18px 55px #0007}
- body{background:var(--paper);color:var(--ink)}
- .topbar,.panel,.book-card,.search,.toolbar select,.field input,.field select,.field textarea,.modal,.service-card,.owner-action,.payment-option{background:#211e1d;color:var(--ink);border-color:var(--line)}
- .topbar nav{color:#e0d4cb}
- .side-panel a,.side-panel button{color:#e0d4cb}
- .side-panel a.active,.side-panel a:hover,.side-panel button:hover{background:#49302c;color:#fff}
- .cover,.product-cover{background:#302622}
- .detail-box,.summary,.band,.library-hero,.owner-welcome{background:#292321;color:var(--ink)}
- .footer{background:#100f10}
- .field input[type=file]{background:#211e1d;color:var(--ink)}
- .field input[type=file]::file-selector-button{background:#49302c;color:#fff}
- .modal-backdrop{background:#000c}
-}
+
 .book-info .text-button{margin-top:auto}
 .stock-unavailable{margin-top:8px}
 
