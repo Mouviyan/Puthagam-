@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[edge_functions]]
+  function = "drive-preview"
+  path = "/api/drive-preview"
