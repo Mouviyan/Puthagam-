@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b62">
+<title>PUTHAGAM AI Manager</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#667085;--line:#e5e7eb;--blue:#173b62;--bg:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{background:var(--blue);color:#fff;padding:22px max(20px,calc((100% - 1050px)/2))}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#dbeafe}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button,input{font:inherit;border-radius:9px;padding:10px 13px}button{border:0;background:var(--blue);color:white;cursor:pointer}button.secondary{background:#e8edf3;color:#17212b}button:disabled{opacity:.5;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 2px 8px #17212b08}
+.label{color:var(--muted);font-size:13px}.value{font-size:24px;font-weight:700;margin-top:5px}.good{color:#16803c}.bad{color:#b42318}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+.table-wrap{overflow:auto}.report{white-space:pre-wrap}.notice{padding:12px;border-radius:9px;background:#fff7e6;margin-bottom:14px}
+@media(max-width:600px){header{padding:18px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><h1>PUTHAGAM AI Manager</h1><p>Owner dashboard · isolated monitoring prototype</p></header>
+<main>
+<div class="notice">This prototype only checks website availability and creates reports. It cannot change your live PUTHAGAM website or business data.</div>
+<div class="toolbar"><input id="token" type="password" autocomplete="off" placeholder="Owner access token" aria-label="Owner access token"><button id="connect">Connect</button><button id="check" class="secondary" disabled>Run check</button><button id="report" class="secondary" disabled>Generate AI report</button></div>
+<div id="message" class="muted" role="status">Enter your owner token to connect.</div>
+<section class="grid" style="margin:16px 0">
+<div class="card"><div class="label">Latest website status</div><div id="latest" class="value">—</div></div>
+<div class="card"><div class="label">Latest response time</div><div id="latency" class="value">—</div></div>
+<div class="card"><div class="label">Pending approvals</div><div id="pending" class="value">—</div></div>
+</section>
+<section class="card" style="margin-bottom:14px"><h2>AI monitoring report</h2><div id="reportText" class="report muted">No report generated.</div></section>
+<section class="card"><h2>Recent website checks</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Status</th><th>HTTP</th><th>Latency</th><th>Details</th></tr></thead><tbody id="checks"><tr><td colspan="5">Not connected</td></tr></tbody></table></div></section>
+<p class="muted" style="font-size:12px;margin-top:14px">The access token is kept in this page's memory only. It is not saved in browser storage.</p>
+</main>
+<script>
+let ownerToken="";
+const el=id=>document.getElementById(id);
+async function api(path,method="GET"){
+ const response=await fetch(path,{method,headers:{"authorization":"Bearer "+ownerToken}});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");return data;
+}
+function say(message){el("message").textContent=message;}
+async function refresh(){
+ const data=await api("/api/status");const latest=data.checks[0];
+ el("latest").textContent=latest?(latest.ok?"Online":"Issue detected"):"No checks";
+ el("latest").className="value "+(latest?(latest.ok?"good":"bad"):"");
+ el("latency").textContent=latest?latest.latency_ms+" ms":"—";el("pending").textContent=String(data.pending_approvals);
+ el("checks").replaceChildren();
+ for(const item of data.checks){
+  const tr=document.createElement("tr");const values=[new Date(item.checked_at).toLocaleString(),item.ok?"Online":"Failed",item.status_code??"—",item.latency_ms+" ms",item.error_message||"No error"];
+  for(const value of values){const td=document.createElement("td");td.textContent=String(value);tr.append(td);}el("checks").append(tr);
+ }
+ if(!data.checks.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=5;td.textContent="No checks yet";tr.append(td);el("checks").append(tr);}
+}
+el("connect").addEventListener("click",async()=>{
+ ownerToken=el("token").value.trim();if(!ownerToken){say("Enter the owner token.");return;}
+ try{await refresh();el("check").disabled=false;el("report").disabled=false;say("Connected. Monitoring data loaded.");}
+ catch(error){ownerToken="";say(error.message);}
+});
+el("check").addEventListener("click",async()=>{
+ el("check").disabled=true;try{await api("/api/check","POST");await refresh();say("Website check completed.");}
+ catch(error){say(error.message);}finally{el("check").disabled=false;}
+});
+el("report").addEventListener("click",async()=>{
+ el("report").disabled=true;say("Generating report...");
+ try{const data=await api("/api/report","POST");el("reportText").textContent=data.report;say("Report generated.");}
+ catch(error){say(error.message);}finally{el("report").disabled=false;}
+});
+</script>
+</body>
+</html>

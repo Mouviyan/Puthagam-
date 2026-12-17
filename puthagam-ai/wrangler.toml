@@ -1,0 +1,22 @@
+name = "puthagam-ai-manager"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "puthagam-ai"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+PUBLIC_SITE_URL = "https://puthagam.netlify.app"
+
+[triggers]
+crons = ["*/15 * * * *"]
