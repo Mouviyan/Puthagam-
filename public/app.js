@@ -104,7 +104,7 @@ window.logout=async()=>{await signOut(auth);toast('Signed out');location.hash='#
 window.updateListingQty=async id=>{if(!me)return;const input=$('qty-'+id),quantity=Number(input?.value);if(!Number.isInteger(quantity)||quantity<0)return toast('Enter a valid quantity (0 or more).');try{await updateDoc(doc(db,'books',id),{quantity,available:quantity>0});await refreshData();render();toast('Listing quantity updated')}catch(e){toast(err(e))}};
 window.deleteListing=async id=>{if(!me)return;try{await deleteDoc(doc(db,'books',id));await refreshData();render();toast('Listing removed')}catch(e){toast(err(e))}}
 $('modalClose').onclick=closeModal;$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
-$('mobileMenu').onclick=()=>document.querySelector('#mainNav').classList.toggle('open');
+$('mobileMenu').onclick=()=>{const nav=document.querySelector('#mainNav'),open=nav.classList.toggle('open');$('mobileMenu').setAttribute('aria-expanded',String(open));$('mobileMenu').setAttribute('aria-label',open?'Close menu':'Open menu')};
 document.addEventListener('click',e=>{let a=e.target.closest('[data-cat]');if(a){category=a.dataset.cat;render()}});
 document.addEventListener('input',e=>{if(e.target.id==='sellerBookSearch'){sellerSearch=e.target.value;const pos=e.target.selectionStart;render();const el=$('sellerBookSearch');if(el){el.focus();el.setSelectionRange(pos,pos)}}if(e.target.id==='searchBooks'){searchTerm=e.target.value;let pos=e.target.selectionStart;render();let el=$('searchBooks');el.focus();el.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{if(e.target.id==='sortBooks'){sortMode=e.target.value;render()}});
