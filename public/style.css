@@ -1102,3 +1102,123 @@ body{background:var(--app-bg);-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Dark mode contrast and component coverage — final override */
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --app-bg:#151313;--surface:#211d1c;--ink:#f5eee9;--muted:#c5b7ae;
+ --paper:#151313;--cream:#28211f;--deep:#100e0f;
+ --line:#51413a;--brand-red:#ed796e;--brand-dark:#d85d55;
+ --peach:#49332d;--gold:#f4c778;--app-shadow:0 12px 32px #0008;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #app{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .dashboard-panel,
+:root[data-theme="dark"] .side-panel,
+:root[data-theme="dark"] .book-card,
+:root[data-theme="dark"] .feature,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .owner-action,
+:root[data-theme="dark"] .address-card,
+:root[data-theme="dark"] .amazon-order-card,
+:root[data-theme="dark"] .review-card,
+:root[data-theme="dark"] .reviews-section,
+:root[data-theme="dark"] .modal,
+:root[data-theme="dark"] .account-menu,
+:root[data-theme="dark"] .notification-panel,
+:root[data-theme="dark"] .notification-item,
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] .toolbar select,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .quantity input,
+:root[data-theme="dark"] .quantity select,
+:root[data-theme="dark"] .payment-option{
+ background:#211d1c!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .hero,
+:root[data-theme="dark"] .band,
+:root[data-theme="dark"] .stats,
+:root[data-theme="dark"] .detail-box,
+:root[data-theme="dark"] .summary,
+:root[data-theme="dark"] .notice,
+:root[data-theme="dark"] .library-hero,
+:root[data-theme="dark"] .owner-welcome,
+:root[data-theme="dark"] .subscription-banner{
+ background:#28211f!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+:root[data-theme="dark"] .cover,
+:root[data-theme="dark"] .product-cover{background:#302724!important}
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] td,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] .book-info,
+:root[data-theme="dark"] .book-info h3,
+:root[data-theme="dark"] .product-details,
+:root[data-theme="dark"] .product-details h1,
+:root[data-theme="dark"] .field label,
+:root[data-theme="dark"] .data-table td,
+:root[data-theme="dark"] .data-table th{color:var(--ink)}
+:root[data-theme="dark"] .muted,
+:root[data-theme="dark"] small,
+:root[data-theme="dark"] .author,
+:root[data-theme="dark"] .section-head p,
+:root[data-theme="dark"] .hero p,
+:root[data-theme="dark"] .footer-main p,
+:root[data-theme="dark"] .footer-bottom{color:var(--muted)}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#a99a90!important;opacity:1}
+:root[data-theme="dark"] .search input{background:transparent!important;color:var(--ink)!important}
+:root[data-theme="dark"] .field input[type=file]::file-selector-button{background:#49332d!important;color:#fff!important}
+:root[data-theme="dark"] .chip{background:#292321!important;color:#eadfd8!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .chip.active,
+:root[data-theme="dark"] .btn.primary,
+:root[data-theme="dark"] .account-link,
+:root[data-theme="dark"] .card-actions .primary{background:#bd4943!important;color:#fff!important;border-color:#bd4943!important}
+:root[data-theme="dark"] .btn.secondary,
+:root[data-theme="dark"] .btn.soft,
+:root[data-theme="dark"] .text-button,
+:root[data-theme="dark"] .card-actions .soft,
+:root[data-theme="dark"] .side-panel a,
+:root[data-theme="dark"] .side-panel button,
+:root[data-theme="dark"] .account-menu a,
+:root[data-theme="dark"] .header-link,
+:root[data-theme="dark"] .mobile-menu{
+ background:#302724!important;color:#f4eae3!important;border-color:#625047!important;
+}
+:root[data-theme="dark"] .btn.danger{background:#482a27!important;color:#ffd0c8!important;border-color:#855047!important}
+:root[data-theme="dark"] button:not(.primary):not(.danger):not(.wish):not(.modal-close):not(.mobile-menu),
+:root[data-theme="dark"] input[type=button],
+:root[data-theme="dark"] input[type=submit]{
+ color:var(--ink);border-color:var(--line);
+}
+:root[data-theme="dark"] .side-panel a.active,
+:root[data-theme="dark"] .side-panel a:hover,
+:root[data-theme="dark"] .side-panel button:hover,
+:root[data-theme="dark"] .account-menu a:hover{background:#49302c!important;color:#fff!important}
+:root[data-theme="dark"] .mobile-app-nav{
+ background:rgba(33,29,28,.97)!important;border-color:#51413a!important;
+}
+:root[data-theme="dark"] .mobile-app-nav a{color:#c5b7ae!important}
+:root[data-theme="dark"] .mobile-app-nav a.active{background:#49302c!important;color:#fff!important}
+:root[data-theme="dark"] .footer{background:#100e0f!important;color:var(--ink)!important}
+:root[data-theme="dark"] .footer a{color:#e6d9d0}
+:root[data-theme="dark"] .status{background:#263b30!important;color:#c6ead0!important}
+:root[data-theme="dark"] .status.pending{background:#49371f!important;color:#f4cf91!important}
+:root[data-theme="dark"] .status.cancelled{background:#492725!important;color:#f2b2a8!important}
+:root[data-theme="dark"] .modal-close{color:#f4eae3!important}
+:root[data-theme="dark"] .modal-backdrop{background:#000c!important}
+:root[data-theme="dark"] .data-table th,
+:root[data-theme="dark"] .data-table td{border-color:var(--line)!important}
+:root[data-theme="dark"] .empty{background:#211d1c;color:var(--muted);border-color:var(--line)}
+:root[data-theme="dark"] .toast{background:#f0e7df;color:#211d1c}
