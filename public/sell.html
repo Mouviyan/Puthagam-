@@ -14,11 +14,21 @@
 <body data-page="sell">
 <header class="topbar">
  <a class="brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a>
- <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
- <nav id="mainNav">
-  <a href="home.html" data-nav="home">Home</a><a href="buy.html" data-nav="buy">Buy a book</a><a href="rent.html" data-nav="rent">Rent a book</a><a href="sell.html" data-nav="sell">Sell a book</a>
+ <nav id="mainNav" aria-label="Main navigation">
+  <a href="#/home" data-nav="home">Home</a><a href="#/rent" data-nav="rent">Rent</a><a href="#/buy" data-nav="buy">Buy</a><a href="#/explore" data-nav="explore">Explore</a>
  </nav>
- <div class="top-actions"><a class="header-link" href="#/wishlist">♡ <span id="wishCount">0</span></a><a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a><a class="account-link" id="accountLink" href="#/account">Sign in</a></div>
+ <div class="top-actions">
+  <button class="header-link notification-trigger" id="notificationButton" type="button" aria-label="Notifications">♧ <span id="notificationCount" class="notification-count">0</span></button>
+  <a class="header-link" href="#/wishlist" aria-label="Saved books">♡ <span id="wishCount">0</span></a>
+  <a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open account menu" aria-expanded="false">☰</button>
+  <a class="account-link" id="accountLink" href="#/account">Sign in</a>
+ </div>
+ <div class="account-menu" id="accountMenu" hidden>
+  <a href="#/account">Profile & Settings</a><a href="#/orders">Orders</a><a href="#/rent-dashboard">My Rentals</a><a href="#/library">My Books / Digital Library</a><a href="#/sell">Publish / List a Book</a><a href="#/publishing">Publishing Dashboard</a><a href="#/help">Help & Support</a>
+  <a href="#/admin" class="admin-menu-link">Admin</a><a href="#/owner" class="owner-menu-link">Owner Control Hub</a>
+ </div>
+ <div class="notification-panel" id="notificationPanel" hidden></div>
 </header>
 <main id="app" aria-live="polite"><div class="loading">Opening your bookshelf…</div></main>
 <footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a><p>Read more. Spend less. Pass stories forward.</p></div><div><b>Explore</b><a href="buy.html">Buy books</a><a href="rent.html">Rent books</a><a href="sell.html">Sell a book</a></div><div><b>Help</b><a href="#/account">My account</a><a href="#/help">How it works</a><a href="#/admin">Admin</a></div></div><div class="footer-bottom">© 2026 PUTHAGAM · An app by Mouviyan S & K Kathiravan <span>Made for every minds</span></div></footer>
