@@ -1,11 +1,30 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function admin() {
+      return signedIn() && (request.auth.token.email == 's.mouviyan@gmail.com'
+        || firestore.get(/databases/(default)/documents/admins/$(request.auth.token.email)).data.email == request.auth.token.email);
+    }
+    function activePreviewMember() {
+      return signedIn()
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.subscription.activeUntil > request.time;
+    }
     match /book-covers/{uid}/{fileName} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == uid
+      allow write: if owner(uid)
         && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
+    }
+    match /publishing-pdfs/{uid}/{bookId}/{fileName} {
+      allow create, update: if owner(uid)
+        && request.resource.size < 50 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf'
+        && (fileName == 'original.pdf' || fileName == 'preview.pdf');
+      allow read: if admin() || owner(uid)
+        || (fileName == 'preview.pdf' && activePreviewMember());
+      allow delete: if admin() || owner(uid);
     }
   }
 }
