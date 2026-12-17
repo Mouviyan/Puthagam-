@@ -158,7 +158,7 @@ button{cursor:pointer}
 
 /* FIX: Keep hidden modal popups hidden */
 .modal-backdrop[hidden]{
-  display:none !important;
+  display:none;
 }
 
 @media(max-width:900px){
@@ -233,11 +233,11 @@ button{cursor:pointer}
 ::selection{background:#ffd7b5;color:#292322}
 
 /* Fixes: preserve the original logo artwork and keep book details tidy */
-.brand-logo{object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.brand-logo{object-fit:contain;background:transparent;border:0;box-shadow:none}
 .footer-brand .brand-logo{width:42px;height:42px;flex:0 0 42px}
 .product-layout{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:32px;align-items:start}
 .product-cover{height:420px;min-width:0;padding:24px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.product-cover>img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;padding:0!important;margin:auto}
+.product-cover>img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;padding:0;margin:auto}
 .product-cover .cover-fallback{box-sizing:border-box;max-width:100%;max-height:100%;width:220px;height:320px;flex:0 1 auto}
 .product-details{min-width:0}
 .product-details h1{font-size:clamp(27px,3.4vw,38px);line-height:1.16;overflow-wrap:anywhere}
@@ -263,21 +263,21 @@ button{cursor:pointer}
 
 /* Definitive footer logo and book detail layout correction */
 .footer-brand{display:inline-flex;align-items:center;gap:10px}
-.footer-brand .brand-icon{display:none!important}
-.footer-brand .brand-logo{display:block!important;width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.product-layout{display:grid!important;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr)!important;gap:36px!important;align-items:start!important}
-.product-cover{width:100%;height:430px!important;min-width:0!important;min-height:0!important;padding:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;position:relative!important;background:#f8e9dc!important;border-radius:12px!important}
-.product-cover>img{position:static!important;display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0 auto!important;flex:0 1 auto!important}
-.product-cover>.cover-fallback{display:flex!important;width:min(220px,100%)!important;height:min(320px,100%)!important;max-width:100%!important;max-height:100%!important;flex:0 1 auto!important;margin:auto!important}
-.product-details{min-width:0!important;overflow-wrap:anywhere}
-.product-details h1{font-size:clamp(28px,3.2vw,40px)!important;line-height:1.15!important}
+.footer-brand .brand-icon{display:none}
+.footer-brand .brand-logo{display:block;width:46px;height:46px;min-width:46px;flex:0 0 46px;object-fit:contain;object-position:center;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.product-layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:36px;align-items:start}
+.product-cover{width:100%;height:430px;min-width:0;min-height:0;padding:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:#f8e9dc;border-radius:12px}
+.product-cover>img{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;padding:0;margin:0 auto;flex:0 1 auto}
+.product-cover>.cover-fallback{display:flex;width:min(220px,100%);height:min(320px,100%);max-width:100%;max-height:100%;flex:0 1 auto;margin:auto}
+.product-details{min-width:0;overflow-wrap:anywhere}
+.product-details h1{font-size:clamp(28px,3.2vw,40px);line-height:1.15}
 .product-details .hero-buttons{display:flex;flex-wrap:wrap;gap:10px}
 .product-details .hero-buttons .btn{flex:1 1 150px;min-width:0}
 @media(max-width:760px){
- .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
- .product-cover{height:300px!important;padding:16px!important}
- .product-cover>.cover-fallback{width:170px!important;height:250px!important}
- .product-details h1{font-size:30px!important}
+ .product-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+ .product-cover{height:300px;padding:16px}
+ .product-cover>.cover-fallback{width:170px;height:250px}
+ .product-details h1{font-size:30px}
  .product-details .hero-buttons .btn{flex:1 1 100%}
 }
 
@@ -436,25 +436,25 @@ button{cursor:pointer}
 @media(max-width:760px){.footer-main p,.footer-main a{font-size:14px}.footer-main b{font-size:16px}.footer-bottom{font-size:12px}}
 
 /* Hide conditional seller price fields reliably even when .field has layout styling. */
-[hidden]{display:none!important}
+[hidden]{display:none}
 
 
 /* Larger PUTHAGAM footer and brand tagline */
 .footer-main{gap:34px}
-.footer-brand{font-size:21px!important;letter-spacing:2px}
-.footer-brand .brand-logo{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
-.footer-brand small{font-size:11px!important;letter-spacing:1.8px!important;margin-top:7px!important}
-.footer-main p{font-size:16px!important;line-height:1.9}
-.footer-main b{font-size:21px!important;margin-bottom:16px}
-.footer-main>div:not(:first-child) a{font-size:16px!important;line-height:1.8;margin:12px 0}
+.footer-brand{font-size:21px;letter-spacing:2px}
+.footer-brand .brand-logo{width:58px;height:58px;min-width:58px;flex-basis:58px}
+.footer-brand small{font-size:11px;letter-spacing:1.8px;margin-top:7px}
+.footer-main p{font-size:16px;line-height:1.9}
+.footer-main b{font-size:21px;margin-bottom:16px}
+.footer-main>div:not(:first-child) a{font-size:16px;line-height:1.8;margin:12px 0}
 .footer-bottom{font-size:13px;line-height:1.8}
 @media(max-width:760px){
- .footer-brand{font-size:18px!important}
- .footer-brand .brand-logo{width:50px!important;height:50px!important;min-width:50px!important;flex-basis:50px!important}
- .footer-brand small{font-size:10px!important;letter-spacing:1.4px!important}
- .footer-main p{font-size:15px!important}
- .footer-main b{font-size:19px!important}
- .footer-main>div:not(:first-child) a{font-size:15px!important}
+ .footer-brand{font-size:18px}
+ .footer-brand .brand-logo{width:50px;height:50px;min-width:50px;flex-basis:50px}
+ .footer-brand small{font-size:10px;letter-spacing:1.4px}
+ .footer-main p{font-size:15px}
+ .footer-main b{font-size:19px}
+ .footer-main>div:not(:first-child) a{font-size:15px}
  .footer-bottom{font-size:12px}
 }
 
@@ -503,25 +503,25 @@ button{cursor:pointer}
 
 
 /* Make the footer genuinely readable on desktop and mobile */
-.footer{padding-top:58px!important;padding-bottom:28px!important}
-.footer-main{gap:48px!important}
-.footer-brand{font-size:26px!important;letter-spacing:2.2px!important;gap:14px!important}
-.footer-brand .brand-logo{width:68px!important;height:68px!important;min-width:68px!important;flex-basis:68px!important}
-.footer-brand small{font-size:14px!important;letter-spacing:1.7px!important;margin-top:9px!important}
-.footer-main p{font-size:20px!important;line-height:1.9!important;margin-top:18px!important}
-.footer-main b{font-size:25px!important;margin-bottom:20px!important}
-.footer-main>div:not(:first-child) a{font-size:20px!important;line-height:1.9!important;margin:14px 0!important}
-.footer-bottom{font-size:16px!important;line-height:1.9!important;margin-top:38px!important;padding-top:20px!important}
+.footer{padding-top:58px;padding-bottom:28px}
+.footer-main{gap:48px}
+.footer-brand{font-size:26px;letter-spacing:2.2px;gap:14px}
+.footer-brand .brand-logo{width:68px;height:68px;min-width:68px;flex-basis:68px}
+.footer-brand small{font-size:14px;letter-spacing:1.7px;margin-top:9px}
+.footer-main p{font-size:20px;line-height:1.9;margin-top:18px}
+.footer-main b{font-size:25px;margin-bottom:20px}
+.footer-main>div:not(:first-child) a{font-size:20px;line-height:1.9;margin:14px 0}
+.footer-bottom{font-size:16px;line-height:1.9;margin-top:38px;padding-top:20px}
 @media(max-width:760px){
- .footer{padding:42px 22px 22px!important}
- .footer-main{gap:28px!important}
- .footer-brand{font-size:22px!important}
- .footer-brand .brand-logo{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
- .footer-brand small{font-size:12px!important;letter-spacing:1.4px!important}
- .footer-main p{font-size:18px!important;line-height:1.8!important}
- .footer-main b{font-size:22px!important}
- .footer-main>div:not(:first-child) a{font-size:18px!important;line-height:1.8!important;margin:12px 0!important}
- .footer-bottom{font-size:14px!important;line-height:1.8!important;gap:10px!important}
+ .footer{padding:42px 22px 22px}
+ .footer-main{gap:28px}
+ .footer-brand{font-size:22px}
+ .footer-brand .brand-logo{width:58px;height:58px;min-width:58px;flex-basis:58px}
+ .footer-brand small{font-size:12px;letter-spacing:1.4px}
+ .footer-main p{font-size:18px;line-height:1.8}
+ .footer-main b{font-size:22px}
+ .footer-main>div:not(:first-child) a{font-size:18px;line-height:1.8;margin:12px 0}
+ .footer-bottom{font-size:14px;line-height:1.8;gap:10px}
 }
 
 
@@ -533,7 +533,7 @@ button{cursor:pointer}
 .book-card{display:flex;flex-direction:column;min-width:0}
 .book-info{display:flex;flex:1;flex-direction:column;min-width:0}
 .card-actions{margin-top:auto;padding-top:12px}
-.card-actions button:disabled,.btn:disabled,.primary:disabled{background:#75645b!important;border-color:#75645b!important;color:#fff!important;opacity:1!important;cursor:not-allowed;transform:none}
+.card-actions button:disabled,.btn:disabled,.primary:disabled{background:#75645b;border-color:#75645b;color:#fff;opacity:1;cursor:not-allowed;transform:none}
 .cover{height:clamp(210px,24vw,250px);min-height:210px}
 .cover img{display:block;max-width:100%;max-height:100%;object-fit:contain;padding:10px}
 .cover img[hidden]+.cover-fallback,.product-cover img[hidden]+.cover-fallback{display:flex}
@@ -581,3 +581,6 @@ button{cursor:pointer}
  .field input[type=file]::file-selector-button{background:#49302c;color:#fff}
  .modal-backdrop{background:#000c}
 }
+
+.book-info .text-button{margin-top:auto}
+.stock-unavailable{margin-top:8px}
