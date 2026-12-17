@@ -50,3 +50,21 @@ Firebase CLI is required for this command-line deployment. An automated GitHub d
 
 ## Security notes
 The web API key is public Firebase client configuration, not a service-account secret. Never place service-account private keys in the website. Review Firestore and Storage rules before public use. The current rules allow anyone to read public book listings and only owners to manage their listings. Requests and orders are private to their owner. Admin authorization is not implemented.
+
+
+## Hybrid storage model
+
+PUTHAGAM uses local device storage for information that does not need to be authoritative or shared:
+- Shopping cart and browsing filters are kept in the browser on the current device.
+- The public book catalogue and public reviews are cached in IndexedDB, with a short expiry. The website can display the last saved public copy if the network is temporarily unavailable.
+- The starter-book seeding check is remembered on the device after it succeeds, avoiding a repeated Firestore check on every visit.
+
+Firebase remains the authoritative source for:
+- Authentication, account profiles and admin permissions.
+- Book listings and inventory quantities.
+- Orders, rental requests, delivery status and reviews submitted by users.
+- Seller uploads and other shared marketplace records.
+
+The checkout transaction always checks current Firestore inventory before changing stock. Device caches are display aids only; they must never decide whether an order is accepted or whether stock is available. Clearing browser data removes local cart, preferences and cached catalogue data. Local caches are not synchronised between devices. No passwords, payment details or delivery addresses are written to the device cache.
+
+The public catalogue cache expires after 5 minutes and the public review cache after 10 minutes. A successful online refresh replaces the cached copy. If IndexedDB is unavailable, PUTHAGAM continues using Firebase without the device cache.
