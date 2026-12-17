@@ -997,3 +997,108 @@ button,.btn,a{-webkit-tap-highlight-color:transparent}
 .subscription-banner{background:linear-gradient(120deg,#f6e9d9,#f1d8c5);border:1px solid #d7bda9;padding:24px;margin-bottom:18px}.subscription-banner h2{margin:8px 0;font-family:'Playfair Display',serif}.subscription-banner p{max-width:760px}.subscription-banner b{display:inline-block;margin:8px 0;color:var(--brand-red)}
 :root[data-theme="dark"] .subscription-banner{background:linear-gradient(120deg,#302522,#382a26);border-color:#655047;color:#f3ebe5}
 @media(max-width:760px){.subscription-banner{padding:18px}}
+
+
+/* Application-first responsive UI refresh */
+:root{
+ --app-bg:#f7f4ef;--surface:#fffdf9;--ink:#272321;--muted:#786d65;
+ --brand:#d94b45;--brand-dark:#b93636;--line:#ece3da;
+ --app-shadow:0 10px 30px rgba(43,30,24,.07);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--app-bg);-webkit-font-smoothing:antialiased}
+.topbar{height:76px;padding-inline:max(4%,calc((100% - 1240px)/2));box-shadow:0 3px 18px rgba(35,25,20,.035)}
+.brand{letter-spacing:1.5px}
+.brand-logo{border-radius:13px}
+.topbar nav{font-size:13px;font-weight:600}
+.header-link,.account-link{font-size:12px;font-weight:600;padding:11px 15px}
+.container{max-width:1240px;padding:48px 30px}
+.section{padding:66px max(5%,calc((100% - 1180px)/2))}
+.hero{min-height:510px;padding:76px max(6%,calc((100% - 1180px)/2));gap:64px}
+.hero h1{font-size:clamp(48px,6vw,82px)}
+.hero p{font-size:15px}
+.hero-visual{height:370px;border-radius:34px;box-shadow:var(--app-shadow)}
+.btn{min-height:44px;border-radius:10px;font-size:12px;padding:12px 19px}
+.feature,.service-card,.panel,.side-panel,.book-card{border-radius:16px}
+.service-card{box-shadow:0 5px 20px rgba(43,30,24,.035)}
+.book-grid{gap:20px}
+.book-card{box-shadow:0 4px 18px rgba(43,30,24,.035)}
+.book-card:hover{transform:translateY(-5px);box-shadow:var(--app-shadow)}
+.cover{height:230px;background:#f5ede5}
+.book-info{padding:16px}
+.book-info h3{font-size:18px;line-height:1.3}
+.book-info .author{font-size:11px}
+.card-actions button{border-radius:9px}
+.page-layout{gap:26px}
+.side-panel{background:var(--surface);box-shadow:0 4px 16px rgba(43,30,24,.025)}
+.panel{box-shadow:0 4px 18px rgba(43,30,24,.035)}
+.field input,.field select,.field textarea,.toolbar select,.search{border-radius:10px;min-height:44px}
+.product-cover{border-radius:18px;background:#f3e9df}
+.product-details .hero-buttons .btn{border-radius:10px}
+.footer{padding-top:52px}
+.mobile-app-nav{display:none}
+@media(max-width:680px){
+ body{padding-bottom:76px;background:#f7f4ef}
+ .topbar{height:62px;padding:0 14px}
+ .brand{font-size:12px;gap:8px}
+ .brand-logo{width:38px;height:38px}
+ .brand small{font-size:6px}
+ .topbar nav{display:none!important}
+ .top-actions{margin:0 0 0 auto;gap:5px}
+ .top-actions .header-link{padding:8px 9px;border-radius:11px;font-size:10px}
+ .top-actions .account-link{display:none}
+ .mobile-menu{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#fff1e5}
+ .hero{padding:34px 20px 28px;gap:24px;min-height:0}
+ .hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-1.5px;margin:13px 0}
+ .hero p{font-size:13px;line-height:1.75}
+ .hero-visual{height:230px;border-radius:24px}
+ .book-art{width:205px}
+ .book-art div{height:58px}
+ .book-art b{font-size:20px}
+ .sun{width:155px;height:155px}
+ .visual-sticker{width:58px;height:58px;font-size:8px}
+ .stats{padding:16px 8px;background:#fffdf9}
+ .stats strong{font-size:16px}
+ .stats span{font-size:8px}
+ .section{padding:35px 16px}
+ .section-head{gap:10px;margin-bottom:18px}
+ .section-head h2,.page-title{font-size:30px;line-height:1.15}
+ .service-grid{gap:10px}
+ .service-card{padding:18px;border-radius:15px}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cover{height:158px}
+ .cover img{padding:8px}
+ .book-info{padding:11px}
+ .book-info h3{font-size:14px;line-height:1.25}
+ .book-info .author{font-size:9px}
+ .book-prices{display:block;line-height:1.8;margin:9px 0}
+ .card-actions{gap:5px}
+ .card-actions button{min-height:38px;font-size:9px;padding:8px 4px}
+ .text-button{font-size:10px}
+ .container{padding:30px 15px}
+ .page-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .side-panel{border-radius:13px;box-shadow:none}
+ .panel{border-radius:14px;padding:14px}
+ .product-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+ .product-cover{height:290px;padding:18px}
+ .product-details h1{font-size:30px}
+ .toolbar{gap:8px}
+ .toolbar select,.search{min-width:0}
+ .footer{display:none}
+ .mobile-app-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;left:10px;right:10px;bottom:9px;z-index:50;height:62px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));background:rgba(255,253,249,.96);border:1px solid #eadfd5;border-radius:19px;box-shadow:0 8px 30px rgba(36,25,20,.16);backdrop-filter:blur(18px)}
+ .mobile-app-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;height:50px;border-radius:13px;color:#786d65}
+ .mobile-app-nav a.active{background:#fff0e8;color:var(--brand-dark)}
+ .app-nav-icon{font-size:21px;line-height:1.1;font-weight:600}
+ .mobile-app-nav small{font-size:9px;font-weight:700}
+ .modal-backdrop{padding:10px;align-items:end}
+ .modal{max-height:88vh;border-radius:20px 20px 12px 12px;padding:25px 18px}
+ .toast{bottom:88px;width:max-content;max-width:90vw;text-align:center}
+}
+@media(min-width:681px) and (max-width:980px){
+ .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{gap:30px;padding-inline:5%}
+ .container{padding-inline:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
