@@ -21,6 +21,7 @@ const seed=[
 ['Ponniyin Selvan – Part 1','Kalki Krishnamurthy','Tamil','Good',10,190,'9788177202268','A celebrated Tamil historical novel.']
 ];
 const palettes=['#315d4c','#b96d51','#d0a24c','#5c6785','#587d83','#755a70'];
+const stages=['Order placed','Inspection','Confirmed','Packed','Shipped','In transit','Reached destination city','Out for delivery','Delivered','Return initiated','Return in transit','Returned'];
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
 function openModal(html){$('modalBody').innerHTML=html;$('modalBackdrop').hidden=false}
 function closeModal(){$('modalBackdrop').hidden=true}
@@ -70,7 +71,7 @@ window.ownerRemoveAdmin=async encoded=>{if(!isOwner())return toast('Owner access
 function admin(){
  if(!isAdmin())return '<div class="container"><h1 class="page-title">Admin access restricted</h1><p class="muted">This area is restricted to the authorised administrator account.</p>'+(me?'<div class="notice">You do not have permission to access the Admin Dashboard.</div>':'<a class="btn primary" href="#/account">Sign in</a>')+'</div>';
  const bookRows=books.map(b=>'<tr><td><b>'+esc(b.title)+'</b><br><span class="muted">'+esc(b.sellerName||'Community')+'</span></td><td>'+(b.sample?'Starter':'Member listing')+'</td><td>'+(b.available===false?'Disabled':'Active')+'</td><td><button class="btn secondary" onclick="adminToggleBook(\''+b.id+'\','+(b.available===false?'true':'false')+')">'+(b.available===false?'Enable':'Disable')+'</button> <button class="btn danger" onclick="adminDeleteBook(\''+b.id+'\')">Delete</button></td></tr>').join('');
- const stages=['Order placed','Inspection','Confirmed','Packed','Shipped','In transit','Reached destination city','Out for delivery','Delivered','Return initiated','Return in transit','Returned'];
+
  const pendingRentals=books.filter(b=>b.listingType==='rent'&&b.listingStatus==='pending');
  const rentalReviewCards=pendingRentals.map(b=>'<div class="panel"><div class="admin-shipment-title"><div><b>'+esc(b.title)+'</b><p class="muted">'+esc(b.author)+' · Seller: '+esc(b.sellerName||'Member')+' · Copies: '+stockQty(b)+'</p><p class="muted">Seller proposed: ₹'+Number(b.proposedRent||0)+'/week</p></div></div><div class="field"><label>Approved rent price per week (₹)</label><input type="number" min="1" step="1" id="approve-rent-'+b.id+'" value="'+Number(b.proposedRent||0)+'"></div><button class="btn primary" onclick="adminApproveRentalListing(\''+b.id+'\')">Accept listing</button> <button class="btn danger" onclick="adminRejectRentalListing(\''+b.id+'\')">Reject listing</button></div>').join('');
  
