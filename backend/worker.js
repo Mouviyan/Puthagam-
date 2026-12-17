@@ -73,8 +73,8 @@ async function upload(request, env, origin) {
   });
   const uploadUrl = session.headers.get("Location");
   if (!session.ok || !uploadUrl) return json({ error: "Google Drive could not start the private upload." }, 502, origin);
-  const uploaded = await fetch(uploadUrl, { method: "PUT",
-    headers: { "Content-Type": "application/pdf", "Content-Length": String(size) }, body: request.body });
+  const pdfBytes = await request.arrayBuffer();
+  const uploaded = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": "application/pdf" }, body: pdfBytes });
   const result = await uploaded.json().catch(() => ({}));
   if (!uploaded.ok || !result.id) return json({ error: "Google Drive upload failed. Check Drive API permissions and try again." }, 502, origin);
   return json({ id: result.id }, 200, origin);
