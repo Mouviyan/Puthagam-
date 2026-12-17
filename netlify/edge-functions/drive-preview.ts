@@ -32,8 +32,13 @@ export default async (request) => {
     const previewId = str(book, "digitalPreviewDriveFileId");
     const ownerUid = str(book, "ownerUid");
     if (!previewId || !ownerUid) return Response.json({ error: "The preview file is not configured." }, { status: 404 });
-    const isOwnerAdmin = (user.email || "").toLowerCase() === "s.mouviyan@gmail.com";
-    if (!isOwnerAdmin) {
+    const email = (user.email || "").toLowerCase();
+    let isAdmin = email === "s.mouviyan@gmail.com";
+    if (!isAdmin && email) {
+      const adminResponse = await fetch(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/admins/${encodeURIComponent(email)}`, { headers: { Authorization: `Bearer ${idToken}` } });
+      isAdmin = adminResponse.ok;
+    }
+    if (!isAdmin) {
       const profileResponse = await fetch(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(user.localId)}`, { headers: { Authorization: `Bearer ${idToken}` } });
       const profile = await profileResponse.json();
       const activeUntil = profile?.fields?.subscription?.mapValue?.fields?.activeUntil?.timestampValue || "";
