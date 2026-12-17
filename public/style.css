@@ -500,3 +500,26 @@ button{cursor:pointer}
 .library-benefits{grid-template-columns:repeat(3,minmax(0,1fr))}.publishing-intro,.publishing-banner{padding:28px;margin:25px 0}.coming-soon{display:inline-flex;margin-top:auto;padding:7px 10px;border-radius:20px;background:#f7eee5;color:#8b5c3f;font-size:10px;font-weight:700}.publishing-terms{padding-left:20px;color:var(--muted);font-size:12px;line-height:2}
 @media(max-width:1000px){.topbar nav{gap:11px}.topbar nav a{font-size:11px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.topbar nav{gap:0}.topbar nav a{font-size:13px}.service-grid,.library-benefits{grid-template-columns:1fr}.library-hero{align-items:flex-start;flex-direction:column;padding:22px}.library-mark{width:92px;height:92px;flex-basis:92px;font-size:12px}}
+
+
+/* Make the footer genuinely readable on desktop and mobile */
+.footer{padding-top:58px!important;padding-bottom:28px!important}
+.footer-main{gap:48px!important}
+.footer-brand{font-size:26px!important;letter-spacing:2.2px!important;gap:14px!important}
+.footer-brand .brand-logo{width:68px!important;height:68px!important;min-width:68px!important;flex-basis:68px!important}
+.footer-brand small{font-size:14px!important;letter-spacing:1.7px!important;margin-top:9px!important}
+.footer-main p{font-size:20px!important;line-height:1.9!important;margin-top:18px!important}
+.footer-main b{font-size:25px!important;margin-bottom:20px!important}
+.footer-main>div:not(:first-child) a{font-size:20px!important;line-height:1.9!important;margin:14px 0!important}
+.footer-bottom{font-size:16px!important;line-height:1.9!important;margin-top:38px!important;padding-top:20px!important}
+@media(max-width:760px){
+ .footer{padding:42px 22px 22px!important}
+ .footer-main{gap:28px!important}
+ .footer-brand{font-size:22px!important}
+ .footer-brand .brand-logo{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
+ .footer-brand small{font-size:12px!important;letter-spacing:1.4px!important}
+ .footer-main p{font-size:18px!important;line-height:1.8!important}
+ .footer-main b{font-size:22px!important}
+ .footer-main>div:not(:first-child) a{font-size:18px!important;line-height:1.8!important;margin:12px 0!important}
+ .footer-bottom{font-size:14px!important;line-height:1.8!important;gap:10px!important}
+}
