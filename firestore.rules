@@ -52,10 +52,10 @@ service cloud.firestore {
         && request.resource.data.price > 0
         && request.resource.data.title is string
         && request.resource.data.author is string
-        && request.resource.data.originalDriveFileId is string
-        && request.resource.data.originalDriveFileId.size() > 0
-        && request.resource.data.previewDriveFileId is string
-        && request.resource.data.previewDriveFileId.size() > 0;
+        && request.resource.data.originalStoragePath is string
+        && request.resource.data.originalStoragePath.size() > 0
+        && request.resource.data.previewStoragePath is string
+        && request.resource.data.previewStoragePath.size() > 0;
       allow read: if admin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow update, delete: if admin();
     }
