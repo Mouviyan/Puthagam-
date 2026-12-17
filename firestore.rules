@@ -49,7 +49,11 @@ service cloud.firestore {
         && request.resource.data.pageCount is int
         && request.resource.data.pageCount > 0
         && request.resource.data.price is number
-        && request.resource.data.price > 0;
+        && request.resource.data.price > 0
+        && request.resource.data.title is string
+        && request.resource.data.author is string
+        && request.resource.data.originalPath == 'publishing-pdfs/' + request.auth.uid + '/' + submissionId + '/original.pdf'
+        && request.resource.data.previewPath == 'publishing-pdfs/' + request.auth.uid + '/' + submissionId + '/preview.pdf';
       allow read: if admin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow update, delete: if admin();
     }
