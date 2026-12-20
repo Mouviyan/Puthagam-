@@ -1,52 +1,59 @@
-# PUTHAGAM — Working demonstration model
+# PUTHAGAM
 
-A responsive multi-page-style website for a community book-sharing service. It is intentionally a **working model**, not a production marketplace. It uses Firebase Authentication, Cloud Firestore and Firebase Storage.
+PUTHAGAM is a responsive, app-style book marketplace prototype. The production web application is deployed from the `production` branch. Mobile and desktop share Firebase Authentication and Cloud Firestore data while using responsive layouts and mobile-specific navigation.
 
-## What is included
-- Separate navigation/views: Home, Explore, Book details, Bag/checkout, Account, My rentals, My purchases, Wishlist, Sell a book, Help and a sample Admin overview.
-- Responsive layout for mobile, tablet and desktop.
-- Firebase email/password sign-up and sign-in.
-- Shared Firestore catalogue with 12 starter books seeded once.
-- Search, categories, sorting, book detail, rental duration and automatic weekly-price calculation.
-- Add to bag, remove items, place rental and purchase requests.
-- User-specific request history and favourites.
-- Sell a book with optional image upload to Firebase Storage.
-- Remove a user's own book listing.
-- English interface, with sample Tamil book category/title.
+## Current application features
 
-## Intentionally simulated
-- Checkout records requests but does not charge money.
-- No payment gateway, live delivery partner, shipping label or automated return pickup.
-- Rental return and late-fee workflow is explained but not enforced.
-- Admin overview is illustrative only, **not a secured admin portal**.
-- Listings publish immediately; there is no moderation queue.
-- No email verification, password reset, chat, or notifications.
+- Home, Buy, Rent, Explore, Book details, Cart, Account and Digital Library.
+- Mobile navigation: Home, Buy, Rent, Explore and Account.
+- Responsive mobile, tablet and desktop layouts.
+- Firebase email/password registration, sign-in, sign-out and password reset.
+- Shared public book catalogue, search, categories, favourites and reader reviews.
+- Physical book sale and rental listings, with administrator review for listings.
+- Rental duration and return-date selection.
+- Customer purchase and rental history with a status timeline.
+- Administrator shipment status updates and location notes.
+- Customer cancellation before dispatch, with one-time inventory restoration.
+- Digital publishing submissions from one PDF, automatic page counting, first-10-page preview generation and administrator approval.
+- Private Supabase Storage for original and preview PDFs; previews are opened inside PUTHAGAM using temporary signed URLs.
+- Administrator activation of three-month preview access.
+- Admin workspace for listings, rental approvals, purchase/rental tracking, reviews and digital publishing approvals.
+- Owner controls for administrator access.
+- Local settings for theme, text size, spacing, reduced motion and language.
+- About page with founders and technology acknowledgements.
+- Intro animation and a web-app manifest.
 
-This is suitable for demonstrating the product idea and testing core data flows with a small group. Do not use it for real financial transactions or public marketplace operations without further engineering and security review.
+## Features not yet connected
 
-## Firebase setup
-Firebase project is preconfigured as `puthagam-fc33b`.
-1. Firebase Console → Authentication → Sign-in method → enable Email/Password.
-2. Firestore Database → create database (production mode).
-3. Storage → Get started.
-4. Apply the included Firestore and Storage rules.
-5. The config is in `public/firebase-config.js`.
+These are not represented as working payment or delivery services:
 
-## Run locally
-Install Node.js 20 or newer. In this folder run:
-```bash
-npm install
-npx firebase login
-npx firebase emulators:start --only hosting
-```
-Or open the folder with VS Code Live Server and serve the `public` directory. Do not open `index.html` as a `file://` URL because browser module imports need an HTTP server.
+- Online payment gateway and automated refunds.
+- Digital-book purchase and full-file delivery after payment.
+- Paid subscription checkout.
+- Digital soft-copy rental checkout and timed access.
+- Live courier integration, shipping labels and automatic pickup scheduling.
+- Push notifications; current order notifications are in-app only.
+- Native Android/iOS applications and offline service-worker support.
 
-## Deploy
-```bash
-npx firebase deploy --only firestore:rules,storage
-npx firebase deploy --only hosting
-```
-Firebase CLI is required for this command-line deployment. An automated GitHub deployment can be configured later.
+Cash on delivery is the only enabled checkout option in the current physical-order flow. Digital checkout is intentionally blocked until a payment provider and secure entitlement delivery are integrated.
 
-## Security notes
-The web API key is public Firebase client configuration, not a service-account secret. Never place service-account private keys in the website. Review Firestore and Storage rules before public use. The current rules allow anyone to read public book listings and only owners to manage their listings. Requests and orders are private to their owner. Admin authorization is not implemented.
+## Architecture
+
+- Frontend: HTML, CSS and JavaScript ES modules in `public/`.
+- Authentication and application data: Firebase Authentication and Cloud Firestore.
+- PDF originals and generated previews: private Supabase Storage bucket `publishing-pdfs`.
+- Public book cover images: Supabase Storage bucket `book-covers`.
+- Hosting: Netlify production deployment (confirm the deployment status in Netlify after each branch update).
+
+The Firebase browser configuration and Supabase publishable key are client-side configuration values. Never add Firebase service-account credentials, Supabase secret/service-role keys, or other private credentials to the frontend.
+
+## Repository branches
+
+- `production`: active application updates.
+- `main`: keep separate; do not merge or update it as part of routine production work.
+
+## Deployment notes
+
+A GitHub commit does not by itself prove that the live site or Firebase rules have been deployed. Confirm the Netlify production deploy and separately publish Firestore rules when rules change.
+
+Before using PUTHAGAM for real public transactions, complete payment-provider integration, delivery operations, security review, data recovery planning and end-to-end testing with test accounts.
