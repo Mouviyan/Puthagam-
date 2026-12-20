@@ -161,7 +161,7 @@ function adminWorkspace(section='overview'){
    [...panel.querySelectorAll('.admin-shipment-card')].forEach(card=>{if(card.textContent.toLowerCase().includes('current stage: delivered'))card.remove()});
    if(!panel.querySelector('.admin-shipment-card'))panel.insertAdjacentHTML('beforeend','<p class="muted">No active purchase orders. Delivered orders are excluded.</p>');
   }
-  panel.hidden=keys[i]!==section;
+  panel.hidden=i===6?section!=='publishing':keys[i]!==section;
  });
  if(!keys.includes(section)&&section!=='overview')section='overview';
  overview.hidden=section!=='overview';
