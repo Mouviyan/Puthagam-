@@ -32,6 +32,32 @@ service cloud.firestore {
           && request.resource.data.available == (request.resource.data.quantity > 0)
           && ((resource.data.quantity is int && request.resource.data.quantity < resource.data.quantity)
             || (!('quantity' in resource.data) && request.resource.data.quantity == 0)));
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available','lastRestockOrderId'])
+          && request.resource.data.quantity is int
+          && request.resource.data.quantity == resource.data.quantity + 1
+          && request.resource.data.available == true
+          && request.resource.data.lastRestockOrderId is string
+          && existsAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId))
+          && get(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.stockRestored != true
+          && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.stockRestored == true
+          && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.status == 'Cancelled'
+          && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.userUid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.items.size() == 1
+          && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastRestockOrderId)).data.items[0].bookId == bookId)
+        || (signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available','lastRestockOrderId'])
+          && request.resource.data.quantity is int
+          && request.resource.data.quantity == resource.data.quantity + 1
+          && request.resource.data.available == true
+          && request.resource.data.lastRestockOrderId is string
+          && existsAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId))
+          && get(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.stockRestored != true
+          && getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.stockRestored == true
+          && getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.status == 'Cancelled'
+          && getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.userUid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.bookId == bookId
+          && getAfter(/databases/$(database)/documents/requests/$(request.resource.data.lastRestockOrderId)).data.type == 'rent');
       allow delete: if admin()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
     }
@@ -96,7 +122,15 @@ service cloud.firestore {
       allow read: if admin()
         || (signedIn() && resource.data.userUid == request.auth.uid);
       allow update: if admin()
-        && request.resource.data.userUid == resource.data.userUid;
+        || (signedIn()
+          && resource.data.userUid == request.auth.uid
+          && resource.data.type == 'rent'
+          && resource.data.status in ['Order placed','Inspection','Confirmed','Packed']
+          && request.resource.data.status == 'Cancelled'
+          && request.resource.data.stockRestored == true
+          && (!('stockRestored' in resource.data) || resource.data.stockRestored == false)
+          && request.resource.data.userUid == resource.data.userUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','stockRestored','cancelledAt','updatedAt','events']));
       allow delete: if false;
     }
 
@@ -106,7 +140,15 @@ service cloud.firestore {
       allow read: if admin()
         || (signedIn() && resource.data.userUid == request.auth.uid);
       allow update: if admin()
-        && request.resource.data.userUid == resource.data.userUid;
+        || (signedIn()
+          && resource.data.userUid == request.auth.uid
+          && resource.data.status in ['Order placed','Inspection','Confirmed','Packed']
+          && request.resource.data.status == 'Cancelled'
+          && request.resource.data.stockRestored == true
+          && (!('stockRestored' in resource.data) || resource.data.stockRestored == false)
+          && request.resource.data.userUid == resource.data.userUid
+          && resource.data.items.size() == 1
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','stockRestored','cancelledAt','updatedAt','events']));
       allow delete: if false;
     }
 
