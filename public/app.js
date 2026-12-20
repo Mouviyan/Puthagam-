@@ -3,10 +3,10 @@ window.resetPuthagamSettings=()=>{['puthagam-theme','puthagam-font-size','puthag
 applyPuthagamPreferences();
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-import { getFirestore, collection, doc, getDocs, getDoc, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+import { initializeFirestore, collection, doc, getDocs, getDoc, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
 import { firebaseConfig } from './firebase-config.js';
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sellerSearch='',me=null,profile={addresses:[]},adminRole=false,books=[],requests=[],orders=[],allRequests=[],allOrders=[],favorites=[],reviews=[],cart=JSON.parse(localStorage.getItem('puthagam-cart')||'[]'),category='All',searchTerm='',sortMode='featured';
 const seed=[
