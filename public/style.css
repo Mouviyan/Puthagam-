@@ -1484,8 +1484,7 @@ html[data-theme="dark"] .home-service-card{background:#211e1c;border-color:var(-
 @media(min-width:761px) and (max-width:1020px){.market-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.market-book-row{grid-auto-columns:205px}}
 
 
-/* Disable only the PUTHAGAM intro animation */
-#puthagam-intro{display:none!important}
+/* Opening-book intro is enabled; reduced-motion preferences remain respected. */
 
 
 /* Dark theme coverage for the marketplace homepage and refreshed components */
@@ -1542,3 +1541,33 @@ html[data-theme="dark"] .status.cancelled{background:#482925;color:#f0b3a8}
 html[data-theme="dark"] .modal-close{color:#c7b9ae}
 html[data-theme="dark"] .toast{background:#e8dfd6;color:#211e1c}
 html[data-theme="dark"] ::selection{background:#654536;color:#fff}
+
+/* Refined responsive marketplace cards */
+@media(max-width:760px){
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .book-card{display:flex;flex-direction:column;min-width:0;border-radius:9px}
+ .book-card:hover{transform:none}
+ .cover{height:148px;min-height:148px;padding:8px}
+ .cover img{width:100%;height:100%;object-fit:contain;padding:3px}
+ .cover-fallback{width:88px;height:119px;padding:10px 9px}
+ .cover-fallback b{font-size:14px}
+ .book-info{display:flex;flex:1;flex-direction:column;padding:10px}
+ .book-info h3{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px;margin:5px 0 3px}
+ .book-info .author{font-size:9px;line-height:1.35;min-height:24px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .book-prices{display:grid;grid-template-columns:1fr;gap:5px;align-items:start;margin:9px 0 10px;font-size:10px}
+ .book-prices b{font-size:12px}
+ .stock-label{margin-top:0;padding:4px 7px;font-size:9px;width:max-content}
+ .card-actions{gap:6px;margin-top:auto}
+ .card-actions button{min-height:38px;padding:9px 5px;border-radius:7px;font-size:11px;font-weight:700}
+ .text-button{font-size:10px;margin-top:8px}
+ .condition{top:7px;left:7px;padding:4px 6px;font-size:7px}
+ .wish{top:6px;right:6px;width:27px;height:27px;font-size:15px}
+}
+@media(max-width:380px){
+ .book-grid{gap:8px}
+ .cover{height:128px;min-height:128px}
+ .cover-fallback{width:76px;height:105px}
+ .book-info{padding:8px}
+ .book-info h3{font-size:13px}
+ .card-actions button{font-size:10px}
+}
