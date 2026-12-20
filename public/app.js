@@ -27,6 +27,10 @@ window.addEventListener('storage',e=>{if(e.key===THEME_KEY)applyTheme(e.newValue
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((localStorage.getItem(THEME_KEY)||'system')==='system')applyTheme('system')});
 
 let sellerSearch='',me=null,profile={addresses:[]},adminRole=false,publishingSubmissions=[],notifications=[],notificationReads=[],books=[],requests=[],orders=[],allRequests=[],allOrders=[],favorites=[],reviews=[],cart=JSON.parse(localStorage.getItem('puthagam-cart')||'[]'),category='All',searchTerm='',sortMode='featured';
+// Access checks used by the header, data loader and navigation.
+function isOwner(){return !!me&&String(me.email||'').toLowerCase()==='s.mouviyan@gmail.com'}
+function isAdmin(){return isOwner()||adminRole}
+
 const seed=[
 ['The Alchemist','Paulo Coelho','Fiction','Good',10,180,'9780061122415','A young shepherd travels in search of treasure and discovers the value of following his dreams.'],
 ['Wings of Fire','A. P. J. Abdul Kalam','Biography','Very good',8,150,'9788173711466','The inspiring life story of Dr. A. P. J. Abdul Kalam.'],
