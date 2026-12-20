@@ -1482,3 +1482,9 @@ html[data-theme="dark"] .home-service-card{background:#211e1c;border-color:var(-
  .market-banner-mark{font-size:90px}
 }
 @media(min-width:761px) and (max-width:1020px){.market-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.market-book-row{grid-auto-columns:205px}}
+
+
+/* Global motion removal: keep PUTHAGAM static */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#puthagam-intro{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.btn:hover,.text-button:hover,.book-card:hover,.market-category:hover{transform:none!important;box-shadow:none!important}
