@@ -139,9 +139,12 @@ if(e.target.id==='sellForm'){e.preventDefault();if(!requireUser())return;let f=n
 window.addEventListener('hashchange',render);
 document.addEventListener('change',e=>{if(e.target.name==='listingType'){const rent=$('rentPriceField'),sell=$('sellPriceField');if(rent)rent.hidden=e.target.value!=='rent';if(sell)sell.hidden=e.target.value!=='sell';}});
 onAuthStateChanged(auth,async u=>{
- me=u;adminRole=false;if(u&&!isOwner()){try{const roleSnap=await getDoc(doc(db,'admins',u.email.toLowerCase()));adminRole=roleSnap.exists()&&roleSnap.data().email===u.email.toLowerCase()}catch(e){console.error('Admin role lookup failed',e)}}
+ me=u;adminRole=false;
  let startupError=null;
- const startup=(async()=>{await seedIfNeeded();await refreshData()})();
+ const startup=(async()=>{
+  if(u&&!isOwner()){try{const roleSnap=await getDoc(doc(db,'admins',u.email.toLowerCase()));adminRole=roleSnap.exists()&&roleSnap.data().email===u.email.toLowerCase()}catch(e){console.error('Admin role lookup failed',e)}}
+  await seedIfNeeded();await refreshData()
+ })();
  startup.catch(e=>{startupError=e;console.error('PUTHAGAM startup failed:',e)});
  const timedOut=await Promise.race([startup.then(()=>false).catch(()=>false),new Promise(resolve=>setTimeout(()=>resolve(true),10000))]);
  if(timedOut){
