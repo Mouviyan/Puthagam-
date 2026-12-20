@@ -31,7 +31,7 @@ service cloud.firestore {
           && request.resource.data.quantity >= 0
           && request.resource.data.available == (request.resource.data.quantity > 0)
           && ((resource.data.quantity is int && request.resource.data.quantity < resource.data.quantity)
-            || (!('quantity' in resource.data) && request.resource.data.quantity == 0)));
+            || (!('quantity' in resource.data) && request.resource.data.quantity == 0)))
         || (signedIn()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available','lastRestockOrderId'])
           && request.resource.data.quantity is int
