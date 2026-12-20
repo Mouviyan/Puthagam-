@@ -1411,3 +1411,74 @@ html[data-theme="dark"] .home-service-card{background:#211e1c;border-color:var(-
 @keyframes intro-exit{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
 @media(max-width:600px){.intro-book-scene{height:195px}.intro-book{height:150px}.intro-caption{font-size:9px;letter-spacing:1.7px}}
 @media(prefers-reduced-motion:reduce){#puthagam-intro,.intro-inner,.intro-book,.intro-title,.intro-caption,.intro-book-shadow{animation:none!important}.intro-title{opacity:1;transform:translate(-50%,-50%)!important}}
+
+
+/* PUTHAGAM marketplace-style home */
+.market-home{background:#fffdf8;color:#242b24;padding-bottom:54px}
+.market-hero{max-width:1320px;margin:0 auto;padding:54px 5.5% 46px;min-height:390px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:42px;background:linear-gradient(110deg,#f5f0df 0%,#f5f0df 48%,#e6eadb 100%);overflow:hidden}
+.market-hero-copy{max-width:590px}
+.market-eyebrow{display:block;color:#647b55;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.market-hero h1{font:700 clamp(42px,5.3vw,68px)/1.05 "Playfair Display",Georgia,serif;letter-spacing:-2px;margin:17px 0 13px;color:#253629}
+.market-hero h1 em{color:#b97836;font-style:normal}
+.market-hero-copy>p{font-size:14px;line-height:1.8;color:#667064;max-width:430px}
+.market-search{display:flex;align-items:center;gap:10px;max-width:540px;background:#fff;border:1px solid #d9dfd1;border-radius:8px;padding:6px 7px 6px 15px;margin:24px 0 15px;box-shadow:0 8px 25px #273a2410}
+.market-search>span{font-size:25px;color:#6b7d60}
+.market-search input{border:0;outline:0;min-width:0;flex:1;padding:10px 4px;font-size:12px;background:transparent}
+.market-search-button{background:#294b35;color:#fff;padding:12px 20px;border-radius:6px;font-size:11px;font-weight:700}
+.market-hero-links{display:flex;gap:22px;flex-wrap:wrap}
+.market-hero-links a{font-size:11px;font-weight:700;color:#39583e;border-bottom:1px solid #9ba98e;padding-bottom:4px}
+.market-hero-art{height:285px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.market-art-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#d4ddc1;right:10%;top:-10px;z-index:-1}
+.market-art-book{width:145px;height:205px;border-radius:5px;box-shadow:12px 15px 25px #1b2c1e30;padding:18px 15px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:absolute;border-left:7px solid #ffffff38}
+.market-art-book small{font-size:8px;letter-spacing:2px}
+.market-art-book b{font:700 25px/1.12 "Playfair Display",Georgia,serif}
+.art-book-one{background:#b77a3d;transform:rotate(-13deg) translate(-100px,4px)}
+.art-book-two{background:#31563c;transform:rotate(7deg) translate(0,-4px);z-index:2}
+.art-book-three{background:#a84538;transform:rotate(16deg) translate(100px,10px)}
+.market-art-caption{position:absolute;bottom:2px;right:0;font-size:8px;letter-spacing:2px;color:#65765b;font-weight:800}
+.market-category-wrap{max-width:1240px;margin:0 auto;padding:30px 28px 8px}
+.market-category-head,.market-shelf-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.market-category-head h2,.market-shelf-head h2{font:700 25px "Playfair Display",Georgia,serif;margin:4px 0;color:#263629}
+.market-category-head>a,.market-view-all{font-size:11px;color:#426347;font-weight:700}
+.market-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.market-category{min-height:94px;padding:15px 17px;border-radius:9px;background:#f5ead9;display:grid;grid-template-columns:42px 1fr;column-gap:11px;align-content:center;border:1px solid #eee5d7;transition:transform .18s,box-shadow .18s}
+.market-category:hover{transform:translateY(-2px);box-shadow:0 8px 22px #26362912}
+.market-category-icon{grid-row:span 2;align-self:center;font-size:27px;color:#a86c38}
+.market-category b{font:700 14px "Playfair Display",Georgia,serif}
+.market-category>span:last-child{font-size:9px;color:#75806e;margin-top:5px}
+.market-category-1{background:#e9efdf}.market-category-2{background:#f7e5df}.market-category-3{background:#e9eee7}.market-category-4{background:#f8edcf}
+.market-shelf{max-width:1240px;margin:30px auto 0;padding:0 28px}
+.market-shelf-head{align-items:center;margin-bottom:14px}
+.market-shelf-head h2{font-size:25px}
+.market-view-all{white-space:nowrap}
+.market-book-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);grid-auto-columns:220px;gap:14px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#c7d0bd transparent}
+.market-book-row .book-card{scroll-snap-align:start;min-width:0;border-radius:9px;box-shadow:0 2px 10px #2636290a}
+.market-book-row .cover{height:185px;background:#f1eee5}
+.market-book-row .book-info{padding:12px}
+.market-book-row .book-info h3{font-size:15px;line-height:1.3;min-height:38px}
+.market-book-row .book-prices{margin:10px 0;font-size:9px}
+.market-book-row .card-actions button{font-size:9px;padding:9px 4px}
+.market-seller-banner{max-width:1184px;margin:40px auto 0;padding:35px 42px;background:#263f30;color:#fff;border-radius:12px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.market-seller-banner .market-eyebrow{color:#d5bd8a}
+.market-seller-banner h2{font:700 32px/1.15 "Playfair Display",Georgia,serif;margin:10px 0}
+.market-seller-banner p{font-size:12px;color:#d5dfd4;max-width:420px;line-height:1.7}
+.market-seller-banner>div:first-child>div{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
+.market-banner-primary,.market-banner-secondary{font-size:11px;font-weight:700;padding:12px 16px;border-radius:5px}
+.market-banner-primary{background:#e8b65c;color:#263629}.market-banner-secondary{border:1px solid #a9b7a8;color:#fff}
+.market-banner-mark{font:700 150px "Playfair Display";color:#ffffff12;line-height:1;position:relative}
+.market-banner-mark span{font-size:35px;color:#e8b65c;vertical-align:top}
+@media(max-width:760px){
+ .market-hero{grid-template-columns:1fr;padding:38px 22px 28px;gap:8px;min-height:unset}
+ .market-hero h1{font-size:43px}
+ .market-hero-art{height:220px;max-width:420px;width:100%;margin:0 auto}
+ .market-art-book{width:118px;height:165px}.market-art-book b{font-size:21px}
+ .art-book-one{transform:rotate(-13deg) translate(-75px,4px)}.art-book-three{transform:rotate(16deg) translate(75px,10px)}
+ .market-category-wrap,.market-shelf{padding-left:16px;padding-right:16px}
+ .market-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .market-category{min-height:80px;padding:12px}
+ .market-shelf-head h2,.market-category-head h2{font-size:21px}
+ .market-book-row{grid-auto-columns:190px}
+ .market-seller-banner{margin:30px 16px 0;padding:25px 22px}
+ .market-banner-mark{font-size:90px}
+}
+@media(min-width:761px) and (max-width:1020px){.market-categories{grid-template-columns:repeat(3,minmax(0,1fr))}.market-book-row{grid-auto-columns:205px}}
