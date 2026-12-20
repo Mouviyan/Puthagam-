@@ -18,8 +18,13 @@ service cloud.firestore {
       allow create: if admin() || (bookId.matches('starter-.*') && request.resource.data.ownerUid == null)
         || (signedIn() && request.resource.data.ownerUid == request.auth.uid);
       allow update: if admin()
-        || (signedIn() && resource.data.ownerUid == request.auth.uid
-          && request.resource.data.ownerUid == resource.data.ownerUid)
+        || (signedIn()
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available'])
+          && request.resource.data.quantity is int
+          && request.resource.data.quantity >= 0
+          && request.resource.data.available == (request.resource.data.quantity > 0))
         || (signedIn()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity','available'])
           && request.resource.data.quantity is int
