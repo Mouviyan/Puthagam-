@@ -1571,3 +1571,48 @@ html[data-theme="dark"] ::selection{background:#654536;color:#fff}
  .book-info h3{font-size:13px}
  .card-actions button{font-size:10px}
 }
+
+/* Section-based admin dashboard */
+.admin-workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start;margin:22px 0}
+.admin-section-nav{display:grid;grid-template-columns:1fr;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface,white);position:sticky;top:82px}
+.admin-section-nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600}
+.admin-section-nav a.active{background:#eaf0e7;color:#315d4c}
+.admin-section-nav a b{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#a9443e;color:white;font-size:11px}
+.admin-workspace-content{min-width:0}
+.admin-workspace-content>.panel{padding:clamp(16px,2.4vw,26px)}
+.admin-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.admin-quick-grid a{display:flex;flex-direction:column;gap:7px;padding:17px;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);background:var(--surface,white)}
+.admin-quick-grid a b{font-size:14px;color:#315d4c}
+.admin-quick-grid a span{font-size:12px;line-height:1.5;color:var(--muted)}
+html[data-theme="dark"] .admin-section-nav,html[data-theme="dark"] .admin-quick-grid a{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .admin-section-nav a.active{background:#263b2c;color:#d8e8d9}
+html[data-theme="dark"] .admin-quick-grid a b{color:#c3d7bd}
+@media(max-width:760px){
+ .admin-workspace{grid-template-columns:1fr;gap:12px}
+ .admin-section-nav{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}
+ .admin-section-nav a{padding:10px 9px;font-size:11px;min-width:0}
+ .admin-quick-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){.admin-section-nav a{font-size:10px;padding:9px 7px}}
+
+/* Homepage featured catalogue covers instead of decorative book shapes */
+.market-hero-art{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.market-featured-books{width:100%;height:260px;display:flex;align-items:center;justify-content:center;gap:12px}
+.market-featured-book{width:30%;max-width:150px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;text-decoration:none;filter:drop-shadow(0 13px 15px #1b2c1e25)}
+.market-featured-book img{width:100%;height:185px;object-fit:contain;border-radius:3px}
+.market-featured-book span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:9px;color:#52624e;font-weight:700}
+.market-featured-book-1{transform:rotate(-7deg) translateY(12px)}
+.market-featured-book-2{z-index:2;transform:translateY(-5px)}
+.market-featured-book-3{transform:rotate(7deg) translateY(12px)}
+.market-featured-empty{font:600 24px "Playfair Display",serif;color:#315d4c;text-align:center;max-width:280px}
+.market-art-caption{position:static;text-align:center}
+html[data-theme="dark"] .market-featured-book span{color:#d0c5b9}
+html[data-theme="dark"] .market-featured-empty{color:#d5e0cf}
+@media(max-width:760px){
+ .market-hero-art{height:220px;max-width:390px}
+ .market-featured-books{height:190px;gap:7px}
+ .market-featured-book{height:165px;width:31%}
+ .market-featured-book img{height:137px}
+ .market-featured-book span{font-size:8px}
+ .market-art-caption{font-size:7px}
+}
