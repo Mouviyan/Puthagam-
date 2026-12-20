@@ -176,19 +176,23 @@ if(e.target.id==='ownerAdminForm'){e.preventDefault();if(!isOwner())return toast
 if(e.target.id==='sellForm'){e.preventDefault();if(!requireUser())return;let f=new FormData(e.target),file=f.get('cover'),coverUrl='';try{if(file&&file.size){if(file.size>5*1024*1024)throw new Error('Image must be under 5 MB');const supabase=await getSupabase();const coverPath=`${me.uid}/${Date.now()}-${file.name.replace(/[^a-z0-9.]/gi,'_')}`;const {error:coverError}=await supabase.storage.from('book-covers').upload(coverPath,file,{contentType:file.type,upsert:false});if(coverError)throw coverError;coverUrl=supabase.storage.from('book-covers').getPublicUrl(coverPath).data.publicUrl}const type=String(f.get('listingType')),quantity=Number(f.get('quantity'));if(!['sell','rent'].includes(type)||!Number.isInteger(quantity)||quantity<1)throw new Error('Choose a listing type and enter a valid quantity.');const rent=type==='rent'?Number(f.get('rent')):0,price=type==='sell'?Number(f.get('price')):0;if(type==='rent'&&(!Number.isFinite(rent)||rent<=0))throw new Error('Enter a valid weekly rental price.');if(type==='sell'&&(!Number.isFinite(price)||price<=0))throw new Error('Enter a valid selling price.');await addDoc(collection(db,'books'),{title:f.get('title'),author:f.get('author'),category:f.get('category'),condition:f.get('condition'),listingType:type,listingStatus:'pending',proposedRent:type==='rent'?rent:0,rent:0,price:type==='sell'?price:0,description:f.get('description'),coverUrl,ownerUid:me.uid,sellerName:me.displayName||me.email,available:false,createdAt:serverTimestamp()});await refreshData();toast('Your physical book listing has been sent for administrator approval');location.hash='#/sell'}catch(x){toast(err(x))}}});
 window.addEventListener('hashchange',render);
 document.addEventListener('change',e=>{if(e.target.name==='listingType'){const rent=$('rentPriceField'),sell=$('sellPriceField');if(rent)rent.hidden=e.target.value!=='rent';if(sell)sell.hidden=e.target.value!=='sell';}});
+window.__puthagamStartupState='module-ready';
 onAuthStateChanged(auth,async u=>{
+ window.__puthagamStartupState='auth-ready';
  me=u;adminRole=false;
- await render();
  try{
+  await render();
   if(u&&!isOwner()){try{const roleSnap=await getDoc(doc(db,'admins',u.email.toLowerCase()));adminRole=roleSnap.exists()&&roleSnap.data().email===u.email.toLowerCase()}catch(e){console.error('Admin role lookup failed:',e)}}
   await seedIfNeeded();
   await refreshData();
   await render();
+  window.__puthagamStartupState='ready';
  }catch(e){
+  window.__puthagamStartupState='failed';
   console.error('PUTHAGAM startup failed:',e);
   const message=err(e);
   const root=$('app');
-  if(root)root.insertAdjacentHTML('afterbegin','<div class="container"><div class="notice"><b>Some PUTHAGAM data could not load.</b><br>'+esc(message)+'</div><button class="btn primary" type="button" onclick="location.reload()">Retry</button></div>');
+  if(root)root.innerHTML='<div class="container"><div class="notice" role="alert"><b>PUTHAGAM startup failed.</b><br>'+esc(message)+'</div><button class="btn primary" type="button" onclick="location.reload()">Retry</button></div>';
   toast(message);
  }
 });
