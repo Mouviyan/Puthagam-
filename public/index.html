@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171719">
-<link rel="icon" href="/puthagam-logo.svg">
-<link rel="shortcut icon" href="/puthagam-logo.svg">
-<link rel="apple-touch-icon" href="/puthagam-logo.svg">
+<link rel="icon" type="image/jpeg" href="/puthagam-logo.jpg?v=2">
+<link rel="shortcut icon" type="image/jpeg" href="/puthagam-logo.jpg?v=2">
+<link rel="apple-touch-icon" href="/puthagam-logo.jpg?v=2">
 <link rel="manifest" href="manifest.webmanifest"><title>PUTHAGAM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -14,14 +14,31 @@
 <body data-page="home">
 <header class="topbar">
  <a class="brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a>
- <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
- <nav id="mainNav">
-  <a href="#/home" data-nav="home">Home</a><a href="#/buy" data-nav="buy">Buy books</a><a href="#/rent" data-nav="rent">Rent books</a><a href="#/library" data-nav="library">Digital Library</a><a href="#/publishing" data-nav="publishing">Publishing</a><a href="#/sell" data-nav="sell">Sell a book</a>
+ <nav id="mainNav" aria-label="Main navigation">
+  <a href="#/home" data-nav="home">Home</a><a href="#/rent" data-nav="rent">Rent</a><a href="#/buy" data-nav="buy">Buy</a><a href="#/explore" data-nav="explore">Explore</a>
  </nav>
- <div class="top-actions"><a class="header-link" href="#/wishlist">♡ <span id="wishCount">0</span></a><a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a><a class="account-link" id="accountLink" href="#/account">Sign in</a></div>
+ <div class="top-actions">
+  <button class="header-link notification-trigger" id="notificationButton" type="button" aria-label="Notifications"><svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span id="notificationCount" class="notification-count">0</span></button>
+  <a class="header-link" href="#/wishlist" aria-label="Saved books">♡ <span id="wishCount">0</span></a>
+  <a class="header-link" href="#/cart">Bag <span id="cartCount">0</span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open account menu" aria-controls="accountMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+  <a class="account-link" id="accountLink" href="#/account">Sign in</a>
+ </div>
+ <div class="account-menu" id="accountMenu" hidden>
+  <a href="#/account">Profile</a><a href="#/settings">Settings & Appearance</a><a href="#/orders">Orders</a><a href="#/rent-dashboard">My Rentals</a><a href="#/library">My Books / Digital Library</a><a href="#/sell">Publish / List a Book</a><a href="#/publishing">Publishing Dashboard</a><a href="#/help">Help & Support</a>
+  <a href="#/admin" class="admin-menu-link">Admin</a><a href="#/owner" class="owner-menu-link">Owner Control Hub</a><a href="#" id="menuSignOut" onclick="logout();return false" hidden>Sign out</a>
+ </div>
+ <div class="notification-panel" id="notificationPanel" hidden></div>
 </header>
 <main id="app" aria-live="polite"><div class="loading">Opening your bookshelf…</div></main>
-<footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a><p>Read more. Spend less. Pass stories forward.</p></div><div><b>Explore</b><a href="#/buy">Buy books</a><a href="#/rent">Rent books</a><a href="#/library">Digital Library</a><a href="#/publishing">Publish a book</a><a href="#/sell">Sell a book</a></div><div><b>My PUTHAGAM</b><a href="#/buy-dashboard">Buy dashboard</a><a href="#/rent-dashboard">Rent dashboard</a><a href="#/account">My account</a><a href="#/help">How it works</a><a href="#/settings">Settings</a><a href="#/about">About PUTHAGAM</a></div></div><div class="footer-bottom">© 2026 PUTHAGAM · An app by Mouviyan S & K Kathiravan <span>Made for every minds</span></div></footer>
+<nav class="mobile-app-nav" id="mobileAppNav" aria-label="App navigation">
+ <a href="#/home" data-app-nav="home"><span class="app-nav-icon">⌂</span><small>Home</small></a>
+ <a href="#/buy" data-app-nav="buy"><span class="app-nav-icon">▤</span><small>Buy</small></a>
+ <a href="#/rent" data-app-nav="rent"><span class="app-nav-icon">↗</span><small>Rent</small></a>
+ <a href="#/explore" data-app-nav="explore"><span class="app-nav-icon">⌕</span><small>Explore</small></a>
+ <a href="#/account" data-app-nav="account"><span class="app-nav-icon">○</span><small>Account</small></a>
+</nav>
+<footer class="footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/home"><img class="brand-logo" src="puthagam-logo.jpg" alt="PUTHAGAM logo"><span>PUTHAGAM<small>WHERE KNOWLEDGE FINDS YOU</small></span></a><p>Read more. Spend less. Pass stories forward.</p></div><div><b>Explore</b><a href="#/buy">Buy books</a><a href="#/rent">Rent books</a><a href="#/library">Digital Library</a><a href="#/publishing">Publish a book</a><a href="#/sell">Sell a book</a></div><div><b>My PUTHAGAM</b><a href="#/buy-dashboard">Buy dashboard</a><a href="#/rent-dashboard">Rent dashboard</a><a href="#/account">My account</a><a href="#/help">How it works</a><a href="#/settings">Settings</a><a href="#/about">About PUTHAGAM</a><a href="#/admin">Admin</a></div></div><div class="footer-bottom">© 2026 PUTHAGAM · An app by Mouviyan S & K Kathiravan <span>Made for every minds</span></div></footer>
 <div class="toast" id="toast"></div><div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalBody"></div></section></div>
 <div id="puthagam-intro" role="status" aria-label="Opening PUTHAGAM" aria-live="polite"><div class="intro-inner"><div class="intro-brand">PUTHAGAM</div><div class="intro-book-scene" aria-hidden="true"><div class="intro-book-shadow"></div><div class="intro-book"><div class="intro-page left"></div><div class="intro-page right"></div><div class="intro-spine"></div><div class="intro-title">A NEW WORLD</div></div></div><div class="intro-caption">TURN THE PAGE. ENTER A NEW WORLD.</div></div></div>
 <script>
@@ -29,6 +46,6 @@
 </script>
 <script type="module" src="app.js" onerror="window.__puthagamModuleLoadFailed=true"></script>
 <script>
-(()=>{const app=document.getElementById('app');if(!app)return;let reported=false;const show=(message)=>{if(reported)return;reported=true;app.innerHTML='<div class="container"><section class="notice" role="alert"><b>PUTHAGAM could not finish loading.</b><p class="muted" style="margin:8px 0 14px">'+message+'</p><button class="btn primary" type="button" onclick="location.reload()">Retry</button></section></div>'};window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module'){show('The app module could not be loaded. Check your connection and try again.')}},{capture:true});window.addEventListener('unhandledrejection',e=>{const m=e.reason?.message||'A startup request failed.';if(app.textContent.includes('Opening your bookshelf'))show('Startup error: '+String(m).slice(0,220))});setTimeout(()=>{if(app.textContent.includes('Opening your bookshelf'))show(window.__puthagamModuleLoadFailed?'The app module failed to load.':'The app did not complete startup. Check your connection and retry.')},15000)})();
+(()=>{const app=document.getElementById('app');if(!app)return;let reported=false;const show=(message)=>{if(reported)return;reported=true;app.innerHTML='<div class="container"><section class="notice" role="alert"><b>PUTHAGAM could not finish loading.</b><p class="muted" style="margin:8px 0 14px">'+message+'</p><button class="btn primary" type="button" onclick="location.reload()">Retry</button></section></div>'};window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module'){show('The app module could not be loaded. Check your connection and try again.')}else if(e.message&&app.textContent.includes('Opening your bookshelf')){show('JavaScript startup error: '+String(e.message).slice(0,220))}},{capture:true});window.addEventListener('unhandledrejection',e=>{const m=e.reason?.message||String(e.reason)||'A startup request failed.';if(app.textContent.includes('Opening your bookshelf'))show('Startup error: '+String(m).slice(0,220))});setTimeout(()=>{if(app.textContent.includes('Opening your bookshelf')){const state=window.__puthagamStartupState;show(window.__puthagamModuleLoadFailed?'The app module failed to load.':state==='module-ready'?'The app loaded, but Firebase sign-in initialization did not finish. Check whether Firebase Authentication is reachable.':state==='auth-ready'?'Authentication started, but the app did not finish loading its data.':'The app did not complete startup. Check your connection and retry.')}},15000)})();
 </script>
 </body></html>
