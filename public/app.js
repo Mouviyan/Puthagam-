@@ -79,6 +79,7 @@ function home(){
  const available=books.filter(b=>stockQty(b)>0&&b.available!==false);
  const best=[...available].sort((a,b)=>{const x=reviewStats(a.id),y=reviewStats(b.id);return (y.count*y.avg)-(x.count*x.avg)}).slice(0,10);
  const latest=[...available].sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,10);
+ const heroBooks=latest.slice(0,3);
  const rentals=available.filter(b=>listingType(b)==='rent'&&b.listingStatus==='approved').slice(0,10);
  const digital=books.filter(b=>b.digital).slice(0,10);
  const categories=[...new Set(books.map(b=>b.category).filter(Boolean))].slice(0,8);
@@ -86,7 +87,7 @@ function home(){
  return `<main class="market-home">
   <section class="market-hero">
    <div class="market-hero-copy"><span class="market-eyebrow">WELCOME TO PUTHAGAM</span><h1>Good books.<br><em>Great discoveries.</em></h1><p>Explore books to buy, rent and read digitally — all in one place.</p><div class="market-search"><span aria-hidden="true">⌕</span><input id="searchBooks" value="${esc(searchTerm)}" placeholder="Search books, authors or categories" aria-label="Search books, authors or categories"><a href="#/explore" class="market-search-button">Search</a></div><div class="market-hero-links"><a href="#/buy">Shop books</a><a href="#/rent">Explore rentals</a><a href="#/library">Digital library</a></div></div>
-   <div class="market-hero-art" role="img" aria-label="A curated stack of books in a warm reading space"><div class="market-art-glow"></div><div class="market-art-book art-book-one"><small>DISCOVER</small><b>New<br>Ideas</b></div><div class="market-art-book art-book-two"><small>READ</small><b>More<br>Stories</b></div><div class="market-art-book art-book-three"><small>GROW</small><b>Every<br>Day</b></div><div class="market-art-caption">A BOOK FOR EVERY KIND OF CURIOUS.</div></div>
+   <div class="market-hero-art" aria-label="Featured books from the PUTHAGAM catalogue"><div class="market-featured-books">${heroBooks.length ? heroBooks.map((b,i)=>'<a class="market-featured-book market-featured-book-'+(i+1)+'" href="#/book/'+b.id+'" aria-label="View '+esc(b.title)+'"><img src="'+esc(b.coverUrl||'')+'" alt="'+esc(b.title)+' cover" loading="lazy"><span>'+esc(b.title)+'</span></a>').join('') : '<p class="market-featured-empty">Your next favourite book is waiting.</p>'}</div><div class="market-art-caption">REAL BOOKS. NEW DISCOVERIES.</div></div>
   </section>
   <section class="market-category-wrap"><div class="market-category-head"><h2>Explore categories</h2><a href="#/explore">All categories →</a></div><div class="market-categories">${categories.map((c,i)=>`<a class="market-category market-category-${i%5}" href="#/explore" data-cat="${esc(c)}"><span class="market-category-icon">${['◈','✦','⌘','▤','❖'][i%5]}</span><b>${esc(c)}</b><span>Explore books →</span></a>`).join('')}</div></section>
   ${shelf('Best sellers','READER FAVOURITES',best,'#/explore','View all books')}
