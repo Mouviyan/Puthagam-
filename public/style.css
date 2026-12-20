@@ -1486,3 +1486,59 @@ html[data-theme="dark"] .home-service-card{background:#211e1c;border-color:var(-
 
 /* Disable only the PUTHAGAM intro animation */
 #puthagam-intro{display:none!important}
+
+
+/* Dark theme coverage for the marketplace homepage and refreshed components */
+html[data-theme="dark"] .topbar{background:rgba(23,22,21,.96);border-color:var(--line)}
+html[data-theme="dark"] .topbar nav{color:var(--muted)}
+html[data-theme="dark"] .topbar nav a.active,html[data-theme="dark"] .topbar nav a:hover{color:#e58a62}
+html[data-theme="dark"] .header-link,html[data-theme="dark"] .account-link{border-color:var(--line)}
+html[data-theme="dark"] .header-link{background:var(--surface);color:var(--ink)}
+html[data-theme="dark"] .header-link span{background:#45342c;color:var(--ink)}
+html[data-theme="dark"] .mobile-menu{color:var(--ink)}
+html[data-theme="dark"] .topbar nav.open{background:#211e1c;border-color:var(--line)}
+html[data-theme="dark"] .market-home{background:#171615;color:var(--ink)}
+html[data-theme="dark"] .market-hero{background:linear-gradient(110deg,#252820 0%,#252820 48%,#202a24 100%)}
+html[data-theme="dark"] .market-eyebrow{color:#b7c69d}
+html[data-theme="dark"] .market-hero h1,html[data-theme="dark"] .market-category-head h2,html[data-theme="dark"] .market-shelf-head h2{color:#f2e9e2}
+html[data-theme="dark"] .market-hero h1 em{color:#e4ad62}
+html[data-theme="dark"] .market-hero-copy>p{color:#b9aaa0}
+html[data-theme="dark"] .market-search{background:#211e1c;border-color:#403630;box-shadow:0 8px 25px #0003}
+html[data-theme="dark"] .market-search input{color:var(--ink)}
+html[data-theme="dark"] .market-search input::placeholder{color:#9e9188}
+html[data-theme="dark"] .market-search>span{color:#b9c9a8}
+html[data-theme="dark"] .market-search-button{background:#42634b;color:#fff}
+html[data-theme="dark"] .market-hero-links a,html[data-theme="dark"] .market-category-head>a,html[data-theme="dark"] .market-view-all{color:#c0d1b5}
+html[data-theme="dark"] .market-art-glow{background:#344536}
+html[data-theme="dark"] .market-art-caption{color:#c1b5a7}
+html[data-theme="dark"] .market-category{background:#25211f;border-color:#403630;color:var(--ink)}
+html[data-theme="dark"] .market-category-1,html[data-theme="dark"] .market-category-3{background:#202a24}
+html[data-theme="dark"] .market-category-2{background:#302321}
+html[data-theme="dark"] .market-category-4{background:#30291e}
+html[data-theme="dark"] .market-category-icon{color:#d4a46a}
+html[data-theme="dark"] .market-category>span:last-child{color:#b9aaa0}
+html[data-theme="dark"] .market-book-row .book-card{background:#211e1c;border-color:#403630}
+html[data-theme="dark"] .market-book-row .cover{background:#292522}
+html[data-theme="dark"] .market-book-row .book-info h3{color:var(--ink)}
+html[data-theme="dark"] .market-book-row .book-info .author{color:var(--muted)}
+html[data-theme="dark"] .market-book-row .book-prices{color:var(--ink)}
+html[data-theme="dark"] .market-seller-banner{background:#202f25;color:#f2e9e2}
+html[data-theme="dark"] .market-seller-banner p{color:#c4cfc3}
+html[data-theme="dark"] .market-banner-primary{background:#d5a653;color:#211e1c}
+html[data-theme="dark"] .market-banner-secondary{border-color:#68796a;color:#f2e9e2}
+html[data-theme="dark"] .search,html[data-theme="dark"] .toolbar select,html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .panel,html[data-theme="dark"] .modal{background:#211e1c;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .search input{background:transparent;color:var(--ink)}
+html[data-theme="dark"] .side-panel{background:#211e1c;border-color:var(--line)}
+html[data-theme="dark"] .side-panel a,html[data-theme="dark"] .side-panel button{color:var(--muted)}
+html[data-theme="dark"] .side-panel a.active,html[data-theme="dark"] .side-panel a:hover,html[data-theme="dark"] .side-panel button:hover{background:#45342c;color:#f2e9e2}
+html[data-theme="dark"] .detail-box,html[data-theme="dark"] .summary,html[data-theme="dark"] .notice{background:#2a2420;color:#d7c9bf;border-color:var(--line)}
+html[data-theme="dark"] .price-row>div{background:#25211f;border-color:var(--line)}
+html[data-theme="dark"] .quantity input,html[data-theme="dark"] .quantity select{background:#171615;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .chip{background:#211e1c;color:var(--muted);border-color:var(--line)}
+html[data-theme="dark"] .chip.active{background:#a9443e;color:#fff;border-color:#a9443e}
+html[data-theme="dark"] .status{background:#263b2c;color:#c2dfc8}
+html[data-theme="dark"] .status.pending{background:#44351f;color:#f0cc8b}
+html[data-theme="dark"] .status.cancelled{background:#482925;color:#f0b3a8}
+html[data-theme="dark"] .modal-close{color:#c7b9ae}
+html[data-theme="dark"] .toast{background:#e8dfd6;color:#211e1c}
+html[data-theme="dark"] ::selection{background:#654536;color:#fff}
