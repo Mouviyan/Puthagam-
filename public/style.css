@@ -1499,24 +1499,23 @@ html[data-theme="dark"] .admin-quick-grid a b{color:#c3d7bd}
 }
 @media(max-width:420px){.admin-section-nav a{font-size:10px;padding:9px 7px}}
 
-/* Homepage featured catalogue covers instead of decorative book shapes */
-.market-hero-art{height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.market-featured-books{width:100%;height:260px;display:flex;align-items:center;justify-content:center;gap:12px}
-.market-featured-book{width:30%;max-width:150px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;text-decoration:none;filter:drop-shadow(0 13px 15px #1b2c1e25)}
-.market-featured-book img{width:100%;height:185px;object-fit:contain;border-radius:3px}
-.market-featured-book span{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:9px;color:#52624e;font-weight:700}
-.market-featured-book-1{transform:rotate(-7deg) translateY(12px)}
-.market-featured-book-2{z-index:2;transform:translateY(-5px)}
-.market-featured-book-3{transform:rotate(7deg) translateY(12px)}
-.market-featured-empty{font:600 24px "Playfair Display",serif;color:#315d4c;text-align:center;max-width:280px}
-.market-art-caption{position:static;text-align:center}
-html[data-theme="dark"] .market-featured-book span{color:#d0c5b9}
-html[data-theme="dark"] .market-featured-empty{color:#d5e0cf}
+/* Restored original illustrated PUTHAGAM homepage hero */
+.market-hero-art{height:285px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.market-art-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#d4ddc1;right:10%;top:-10px;z-index:-1}
+.market-art-book{width:145px;height:205px;border-radius:5px;box-shadow:12px 15px 25px #1b2c1e30;padding:18px 15px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:absolute;border-left:7px solid #ffffff38}
+.market-art-book small{font-size:8px;letter-spacing:2px}
+.market-art-book b{font:700 25px/1.12 "Playfair Display",Georgia,serif}
+.art-book-one{background:#b77a3d;transform:rotate(-13deg) translate(-100px,4px)}
+.art-book-two{background:#31563c;transform:rotate(7deg) translate(0,-4px);z-index:2}
+.art-book-three{background:#a84538;transform:rotate(16deg) translate(100px,10px)}
+.market-art-caption{position:absolute;bottom:2px;right:0;font-size:8px;letter-spacing:2px;color:#65765b;font-weight:800}
+html[data-theme="dark"] .market-art-glow{background:#344536}
+html[data-theme="dark"] .market-art-caption{color:#c1b5a7}
+.mobile-menu[aria-expanded="true"]{background:var(--peach);color:var(--ink)}
 @media(max-width:760px){
- .market-hero-art{height:220px;max-width:390px}
- .market-featured-books{height:190px;gap:7px}
- .market-featured-book{height:165px;width:31%}
- .market-featured-book img{height:137px}
- .market-featured-book span{font-size:8px}
- .market-art-caption{font-size:7px}
+ .market-hero-art{height:220px;max-width:420px;width:100%;margin:0 auto}
+ .market-art-book{width:118px;height:165px}
+ .market-art-book b{font-size:21px}
+ .art-book-one{transform:rotate(-13deg) translate(-75px,4px)}
+ .art-book-three{transform:rotate(16deg) translate(75px,10px)}
 }
