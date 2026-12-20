@@ -130,6 +130,7 @@ service cloud.firestore {
           && request.resource.data.stockRestored == true
           && (!('stockRestored' in resource.data) || resource.data.stockRestored == false)
           && request.resource.data.userUid == resource.data.userUid
+          && getAfter(/databases/$(database)/documents/books/$(resource.data.bookId)).data.lastRestockOrderId == requestId
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','stockRestored','cancelledAt','updatedAt','events']));
       allow delete: if false;
     }
@@ -148,6 +149,7 @@ service cloud.firestore {
           && (!('stockRestored' in resource.data) || resource.data.stockRestored == false)
           && request.resource.data.userUid == resource.data.userUid
           && resource.data.items.size() == 1
+          && getAfter(/databases/$(database)/documents/books/$(resource.data.items[0].bookId)).data.lastRestockOrderId == orderId
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','stockRestored','cancelledAt','updatedAt','events']));
       allow delete: if false;
     }
