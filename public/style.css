@@ -144,7 +144,7 @@ button{cursor:pointer}
 .footer-main p{font-size:11px;color:#c8b8ae}
 .footer-main b{display:block;font-size:11px;margin-bottom:12px}
 .footer-main>div:not(:first-child) a{display:block;font-size:10px;color:#c8b8ae;margin:9px 0}
-.footer-bottom{max-width:1120px;margin:30px auto 0;border-top:1px solid #ffffff22;padding-top:15px;font-size:9px;color:#c8b8ae;display:flex;justify-content:space-between}
+.footer-bottom{max-width:1120px;margin:30px auto 0;border-top:1px solid #ffffff22;padding-top:15px;font-size:9px;color:#c8b8ae;display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}.footer-tech{flex-basis:100%;font-size:9px;line-height:1.6;color:#b9aaa1}
 
 .loading{text-align:center;padding:90px;color:var(--muted)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#302326;color:white;padding:12px 18px;border-radius:5px;font-size:11px;z-index:80;transition:.25s;pointer-events:none}
