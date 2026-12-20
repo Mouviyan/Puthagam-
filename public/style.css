@@ -1358,3 +1358,10 @@ body{background:var(--app-bg);-webkit-font-smoothing:antialiased}
   .book-card .book-info { padding: 9px; }
   .book-card .book-info h3 { font-size: 13px; }
 }
+
+/* Admin dashboard section navigation */
+.admin-nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:14px}
+.admin-nav-button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;text-align:left}
+.admin-nav-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 7px;border-radius:999px;background:var(--surface-2,#eee);font-size:12px;font-weight:700}
+.admin-dashboard [hidden]{display:none!important}
+@media(max-width:600px){.admin-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.admin-nav-button{min-height:48px;padding:9px;font-size:12px}}
