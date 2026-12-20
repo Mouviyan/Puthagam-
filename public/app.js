@@ -7,6 +7,7 @@ import { initializeFirestore, collection, doc, getDocs, getDoc, addDoc, setDoc, 
 
 import { firebaseConfig } from './firebase-config.js';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true});
+window.__puthagamStartupState='module-ready';
 const SUPABASE_URL='https://gyzasnofvkprjqcflwvh.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Kelmcs8Zoc0-MzDwriqAPw_7BLBS8Su';
 async function uploadPuthagamFile(file,bucket){
@@ -46,7 +47,25 @@ function listingType(b){return b.listingType==='both'?'sell':(b.listingType||'se
 function stockQty(b){if(b.quantity===undefined||b.quantity===null)return 1;const n=Number(b.quantity);return Number.isFinite(n)?Math.max(0,n):0}
 function bookCard(b){const type=listingType(b),qty=stockQty(b),available=qty>0&&b.available!==false;return `<article class="book-card"><div class="cover" role="link" tabindex="0" onclick="location.hash='#/book/${b.id}'">${cover(b)}<span class="condition">${esc(b.condition||'Good')}</span><button class="wish" onclick="event.stopPropagation();toggleWish('${b.id}')">${favorites.includes(b.id)?'♥':'♡'}</button></div><div class="book-info"><span class="category">${esc(b.category||'Books')}</span><h3>${esc(b.title)}</h3><div class="author">by ${esc(b.author)}</div><div class="card-rating">${(()=>{const s=reviewStats(b.id);return s.count?starText(s.avg)+' <span>'+s.avg.toFixed(1)+' · '+s.count+' reviews</span>':'<span class="muted">No ratings yet</span>'})()}</div><div class="book-prices">${type==='rent'?`<span>Rent from <b>₹${Number(b.rent||0)}/week</b></span>`:type==='sell'?`<span>Buy for <b>₹${Number(b.price||0)}</b></span>`:`<span>Rent from <b>₹${Number(b.rent||0)}/week</b></span><span>Buy <b>₹${Number(b.price||0)}</b></span>`}<span class="stock-label ${available?'in-stock':'out-stock'}">${available?`In stock: ${qty}`:'Out of stock'}</span></div><div class="card-actions">${(type==='rent'||type==='both')?`<button class="btn soft" ${available?'':'disabled'} onclick="addToCart('${b.id}','rent')">Rent</button>`:''}${(type==='sell'||type==='both')?`<button class="btn primary" ${available?'':'disabled'} onclick="addToCart('${b.id}','buy')">Buy</button>`:''}</div>${!available?'<div class="stock-unavailable">Unavailable · Out of stock</div>':''}<button class="text-button" onclick="location.hash='#/book/${b.id}'">View details →</button></div></article>`}
 function navActive(route){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===route))}
-function header(){ $('wishCount').textContent=favorites.length;$('cartCount').textContent=cart.length;$('accountLink').textContent=me?(me.displayName||me.email.split('@')[0]):'Sign in'}
+function notificationData(){
+ if(!me)return {rows:[],seen:[]};
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('puthagam-notifications-seen-'+me.uid)||'[]')}catch(e){}
+ const rows=[...requests.map(x=>({...x,kind:'Rental',label:x.bookTitle||'Rental'})),...orders.map(x=>({...x,kind:'Purchase',label:(x.items||[]).map(i=>i.title).join(', ')||'Purchase'}))].map(x=>{
+  const events=Array.isArray(x.events)?x.events:[],latest=events[events.length-1]||{},status=x.status||latest.status||'Order placed';
+  const stamp=latest.at||x.createdAt?.seconds||0,key=x.kind+':'+x.id+':'+status+':'+stamp;
+  return {...x,status,latest,key,stamp};
+ }).sort((a,b)=>Number(b.stamp||0)-Number(a.stamp||0)).slice(0,30);
+ return {rows,seen};
+}
+function header(){
+ $('wishCount').textContent=favorites.length;$('cartCount').textContent=cart.length;$('accountLink').textContent=me?(me.displayName||me.email.split('@')[0]):'Sign in';
+ const panel=$('notificationPanel'),button=$('notificationButton');
+ if(!panel||!button)return;
+ const data=notificationData(),unread=data.rows.filter(x=>!data.seen.includes(x.key)).length;
+ $('notificationCount').textContent=unread?String(unread):'';
+ button.setAttribute('aria-expanded',String(!panel.hidden));
+ panel.innerHTML=me?'<div class="notification-head"><span>Notifications</span><a href="#/tracking" onclick="document.getElementById(\'notificationPanel\').hidden=true">View tracking</a></div>'+(data.rows.length?data.rows.map(x=>'<a class="notification-item '+(data.seen.includes(x.key)?'':'unread')+'" href="#/tracking" onclick="document.getElementById(\'notificationPanel\').hidden=true"><b>'+esc(x.kind)+' · '+esc(x.label)+'</b><div>'+esc(x.status)+'</div><small>'+(x.latest.message?esc(x.latest.message):'Your order status has been updated.')+'</small></a>').join(''):'<div class="notification-empty">No order updates yet.</div>'):'<div class="notification-head">Notifications</div><div class="notification-empty">Sign in to view order and rental updates.</div>';
+}
 function err(e){const m=e?.code||e?.message||'Something went wrong';return ({'auth/email-already-in-use':'This email is already registered.','auth/invalid-credential':'Email or password is incorrect.','auth/weak-password':'Password must contain at least 6 characters.','permission-denied':'Firebase blocked this action. Check that the security rules have been deployed.','storage/unauthorized':'Storage upload is not allowed. Check Storage rules.'})[m]||m}
 async function seedIfNeeded(){const s=await getDocs(query(collection(db,'books'),limit(1)));if(!s.empty)return;for(let i=0;i<seed.length;i++){let b=seed[i];await setDoc(doc(db,'books',`starter-${i+1}`),{title:b[0],author:b[1],category:b[2],condition:b[3],rent:b[4],price:b[5],isbn:b[6],description:b[7],coverUrl:`https://covers.openlibrary.org/b/isbn/${b[6]}-L.jpg`,ownerUid:null,sellerName:'PUTHAGAM community',listingType:'sell',quantity:10,available:true,sample:true,createdAt:serverTimestamp()})}}
 async function refreshData(){try{let s=await getDocs(query(collection(db,'books'),orderBy('createdAt','desc')));books=s.docs.map(d=>({id:d.id,...d.data()}));if(isAdmin()){const legacy=books.filter(b=>b.listingType==='both');for(const b of legacy){await updateDoc(doc(db,'books',b.id),{listingType:'sell',rent:0});b.listingType='sell';b.rent=0;}}try{const rv=await getDocs(collection(db,'reviews'));reviews=rv.docs.map(d=>({id:d.id,...d.data()}))}catch(reviewError){reviews=[];console.warn('Reviews are unavailable until Firestore review rules are published.',reviewError)}}catch(e){if(e.code==='failed-precondition')toast('Firestore may need an index. Try again shortly.');else throw e}
@@ -145,6 +164,11 @@ window.updateListingQty=async id=>{if(!me)return;const input=$('qty-'+id),quanti
 window.deleteListing=async id=>{if(!me)return;try{await deleteDoc(doc(db,'books',id));await refreshData();render();toast('Listing removed')}catch(e){toast(err(e))}}
 $('modalClose').onclick=closeModal;$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
 $('mobileMenu').onclick=()=>{const nav=document.querySelector('#mainNav'),open=nav.classList.toggle('open');$('mobileMenu').setAttribute('aria-expanded',String(open));$('mobileMenu').setAttribute('aria-label',open?'Close menu':'Open menu')};
+$('notificationButton').onclick=()=>{
+ const panel=$('notificationPanel'),opening=panel.hidden;
+ if(opening&&me){const data=notificationData();try{localStorage.setItem('puthagam-notifications-seen-'+me.uid,JSON.stringify(data.rows.map(x=>x.key)))}catch(e){}}
+ panel.hidden=!opening;header();panel.hidden=!opening;$('notificationButton').setAttribute('aria-expanded',String(opening));
+};
 document.addEventListener('click',e=>{let a=e.target.closest('[data-cat]');if(a){category=a.dataset.cat;render()}});document.addEventListener('click',async e=>{if(!e.target.closest('#forgotPasswordLink'))return;const emailInput=document.querySelector('#authForm input[name="email"]');let email=(emailInput?.value||'').trim();if(!email)email=(window.prompt('Enter your account email address to receive a password reset link:')||'').trim();if(!email){toast('Enter your account email address first.');return}if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){toast('Enter a valid email address.');return}try{await sendPasswordResetEmail(auth,email);toast('Password reset email sent. Check your inbox and spam folder.')}catch(x){const code=x?.code||'';toast(code==='auth/user-not-found'?'No account was found with that email address.':code==='auth/invalid-email'?'Enter a valid email address.':code==='auth/too-many-requests'?'Too many attempts. Please try again later.':'Could not send the reset email. Please try again.');console.error('Password reset error:',x)}});
 document.addEventListener('input',e=>{if(e.target.id==='sellerBookSearch'){sellerSearch=e.target.value;const pos=e.target.selectionStart;render();const el=$('sellerBookSearch');if(el){el.focus();el.setSelectionRange(pos,pos)}}if(e.target.id==='searchBooks'){searchTerm=e.target.value;let pos=e.target.selectionStart;render();let el=$('searchBooks');el.focus();el.setSelectionRange(pos,pos)}});
 document.addEventListener('change',e=>{if(e.target.id==='languagePreference'){localStorage.setItem('puthagam-language',e.target.value);render();return;}if(e.target.id==='themePreference'){localStorage.setItem('puthagam-theme',e.target.value);if(e.target.value==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=e.target.value;}if(e.target.id==='fontPreference'){localStorage.setItem('puthagam-font-size',e.target.value);applyPuthagamPreferences()}if(e.target.id==='densityPreference'){localStorage.setItem('puthagam-density',e.target.value);applyPuthagamPreferences()}if(e.target.id==='motionPreference'){localStorage.setItem('puthagam-reduce-motion',String(e.target.checked));applyPuthagamPreferences()}if(e.target.id==='sortBooks'){sortMode=e.target.value;render()}});
@@ -158,6 +182,7 @@ if(e.target.id==='sellForm'){e.preventDefault();if(!requireUser())return;let f=n
 window.addEventListener('hashchange',render);
 document.addEventListener('change',e=>{if(e.target.name==='listingType'){const rent=$('rentPriceField'),sell=$('sellPriceField');if(rent)rent.hidden=e.target.value!=='rent';if(sell)sell.hidden=e.target.value!=='sell';}});
 onAuthStateChanged(auth,async u=>{
+ window.__puthagamStartupState='auth-ready';
  me=u;adminRole=false;
  let startupError=null;
  const startup=(async()=>{
@@ -170,9 +195,10 @@ onAuthStateChanged(auth,async u=>{
   console.warn('PUTHAGAM startup is taking longer than expected.');
   await render();
   $('app').insertAdjacentHTML('afterbegin','<div class="container"><div class="notice"><b>Still connecting to PUTHAGAM.</b><br>Bookshelf data is taking longer than expected to load. Check your internet connection and tap Retry.</div><button class="btn primary" onclick="location.reload()">Retry</button></div>');
-  startup.then(()=>render()).catch(e=>{console.error(e);toast(err(e))});
+  startup.then(()=>{window.__puthagamStartupState='startup-complete';return render()}).catch(e=>{window.__puthagamStartupState='startup-error';console.error(e);toast(err(e))});
  }else{
   if(startupError)toast(err(startupError));
   await render();
+  window.__puthagamStartupState='startup-complete';
  }
 });
