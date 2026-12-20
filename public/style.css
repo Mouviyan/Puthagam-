@@ -803,3 +803,28 @@ html[data-theme="dark"] .home-strip,html[data-theme="dark"] .founder-card,html[d
 html[data-theme="dark"] .home-reading-band{background:#182820}
 html[data-theme="dark"] .settings-field select{background:#171615;color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] .home-service-card{background:#211e1c;border-color:var(--line)}
+
+
+/* PUTHAGAM opening-book launch animation */
+#puthagam-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#f3e8d9;color:#263d35;opacity:1;visibility:visible}
+#puthagam-intro.is-leaving{animation:intro-exit .72s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.intro-inner{display:flex;flex-direction:column;align-items:center;gap:25px;transform:translateY(8px);animation:intro-arrive .6s ease-out both}
+.intro-brand{font:700 22px "Playfair Display",serif;letter-spacing:3px;color:#263d35}
+.intro-book-scene{position:relative;width:min(76vw,420px);height:230px;perspective:1100px;display:flex;align-items:center;justify-content:center}
+.intro-book-shadow{position:absolute;width:72%;height:18px;bottom:22px;border-radius:50%;background:#34251c2b;filter:blur(10px);animation:intro-shadow 1.7s ease-in-out both}
+.intro-book{position:relative;width:76%;height:178px;transform-style:preserve-3d;animation:intro-open 1.55s cubic-bezier(.2,.7,.15,1) both}
+.intro-page{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(100deg,#fffaf1,#e8d9c5);border:1px solid #d6c4aa;box-shadow:inset 0 0 18px #8e71501a}
+.intro-page.left{left:0;transform-origin:right center;border-radius:7px 2px 2px 7px}
+.intro-page.right{right:0;transform-origin:left center;border-radius:2px 7px 7px 2px}
+.intro-page:after{content:"";position:absolute;left:17%;right:17%;top:28%;height:42%;background:repeating-linear-gradient(to bottom,transparent 0 12px,#b8a58b55 13px 14px)}
+.intro-spine{position:absolute;z-index:2;left:50%;top:0;bottom:0;width:5px;transform:translateX(-50%);background:#a64d3f;box-shadow:0 0 8px #54372d55}
+.intro-title{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);font:600 clamp(22px,5vw,32px) "Playfair Display",serif;letter-spacing:2px;color:#315d4c;white-space:nowrap;opacity:0;animation:intro-title 1.55s 0s ease both}
+.intro-caption{font-size:10px;letter-spacing:2.4px;font-weight:700;color:#876b54;animation:intro-caption .7s .45s both}
+@keyframes intro-open{0%{transform:rotateX(18deg) scale(.72)}35%{transform:rotateX(4deg) scale(.92)}72%{transform:rotateX(0) scale(1.05)}100%{transform:rotateX(0) scale(1.18) translateY(-4px)}}
+@keyframes intro-title{0%,45%{opacity:0;transform:translate(-50%,-50%) scale(.72)}70%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes intro-caption{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes intro-shadow{0%{transform:scale(.65);opacity:.2}70%,100%{transform:scale(1.1);opacity:.8}}
+@keyframes intro-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(8px)}}
+@keyframes intro-exit{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+@media(max-width:600px){.intro-book-scene{height:195px}.intro-book{height:150px}.intro-caption{font-size:9px;letter-spacing:1.7px}}
+@media(prefers-reduced-motion:reduce){#puthagam-intro,.intro-inner,.intro-book,.intro-title,.intro-caption,.intro-book-shadow{animation:none!important}.intro-title{opacity:1;transform:translate(-50%,-50%)!important}}
