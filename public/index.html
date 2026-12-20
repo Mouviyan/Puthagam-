@@ -27,5 +27,8 @@
 <script>
 (()=>{const splash=document.getElementById('puthagam-intro');if(!splash)return;let seen=false;try{seen=sessionStorage.getItem('puthagam-intro-seen')==='1';sessionStorage.setItem('puthagam-intro-seen','1')}catch(e){}if(seen){splash.remove();return}const finish=()=>{splash.classList.add('is-leaving');setTimeout(()=>splash.remove(),760)};window.addEventListener('load',()=>setTimeout(finish,1850),{once:true});setTimeout(finish,3200)})();
 </script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js" onerror="window.__puthagamModuleLoadFailed=true"></script>
+<script>
+(()=>{const app=document.getElementById('app');if(!app)return;let reported=false;const show=(message)=>{if(reported)return;reported=true;app.innerHTML='<div class="container"><section class="notice" role="alert"><b>PUTHAGAM could not finish loading.</b><p class="muted" style="margin:8px 0 14px">'+message+'</p><button class="btn primary" type="button" onclick="location.reload()">Retry</button></section></div>'};window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module'){show('The app module could not be loaded. Check your connection and try again.')}},{capture:true});window.addEventListener('unhandledrejection',e=>{const m=e.reason?.message||'A startup request failed.';if(app.textContent.includes('Opening your bookshelf'))show('Startup error: '+String(m).slice(0,220))});setTimeout(()=>{if(app.textContent.includes('Opening your bookshelf'))show(window.__puthagamModuleLoadFailed?'The app module failed to load.':'The app did not complete startup. Check your connection and retry.')},15000)})();
+</script>
 </body></html>
