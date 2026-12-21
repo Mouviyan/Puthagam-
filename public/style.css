@@ -1556,3 +1556,5 @@ html[data-theme="dark"] ::selection{background:#654536;color:#fff}
 .book-card .cover img[hidden],.product-cover img[hidden]{display:none!important}
 .book-card .cover .cover-fallback,.product-cover .cover-fallback{flex:0 1 auto;max-width:100%;max-height:100%;}
 :root[data-theme="dark"] .book-card .cover,:root[data-theme="dark"] .product-cover{background:#302724!important}
+
+@media(max-width:680px){.mobile-app-nav small{line-height:1.05;text-align:center}}
