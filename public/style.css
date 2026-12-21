@@ -1584,3 +1584,25 @@ html[data-theme="dark"] ::selection{background:#654536;color:#fff}
  .market-book-row{grid-auto-columns:205px!important}
  .market-book-row>.book-card{width:205px!important;max-width:205px!important}
 }
+
+
+/* PUTHAGAM author submission and sample preview */
+.published-book-list,.publishing-submission-list{display:grid;gap:16px}
+.published-book-card,.publishing-submission-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;padding:18px;border:1px solid var(--line,#e5e0d7);border-radius:18px;background:var(--surface,#fff)}
+.published-book-cover{height:210px;overflow:hidden;border-radius:10px;background:var(--paper,#f4efe6)}
+.published-book-cover img{width:100%;height:100%;object-fit:contain}
+.published-book-info h3,.publishing-submission-card h3{margin:8px 0}
+.published-book-info p{margin:6px 0 12px}
+.publishing-submission-card{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.publishing-rights{display:flex;gap:10px;align-items:flex-start}
+.publishing-rights input{margin-top:4px}
+.book-preview-frame{display:block;width:100%;height:min(72vh,760px);min-height:420px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}
+.preview-modal-head{margin-bottom:12px}
+.preview-note{margin-top:12px}
+.status.rejected{background:#fbe9e7;color:#9a3328}
+@media(max-width:640px){
+ .published-book-card{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:12px}
+ .published-book-cover{height:150px}
+ .publishing-submission-card{grid-template-columns:1fr}
+ .book-preview-frame{height:68vh;min-height:360px}
+}
