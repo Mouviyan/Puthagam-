@@ -1866,3 +1866,49 @@ html[data-theme="dark"] .market-seller-banner{background:#0D1113!important}
 html[data-theme="dark"] .side-panel a.active,
 html[data-theme="dark"] .side-panel a:hover,
 html[data-theme="dark"] .side-panel button:hover{background:#49302c!important;color:#F8EFE1!important}
+
+
+/* Selective restoration of the original PUTHAGAM green accents.
+   Keep the new logo palette for the overall app; restore green only where
+   it was part of the earlier marketplace design. */
+:root{--forest:#294b38}
+.market-search-button{
+  background:#294b35!important;
+  border-color:#294b35!important;
+  color:#fff!important;
+}
+.market-search-button:hover{
+  background:#203b2b!important;
+  border-color:#203b2b!important;
+}
+.market-hero-links a,.market-category-head>a,.market-view-all{
+  color:#39583e!important;
+}
+.market-category-icon{color:#a86c38!important}
+.market-category-1{background:#e9efdf!important;border-color:#dce5d0!important}
+.market-category-2{background:#f7e5df!important;border-color:#f0d9d0!important}
+.market-category-3{background:#e9eee7!important;border-color:#dce5dc!important}
+.market-category-4{background:#f8edcf!important;border-color:#efe1bb!important}
+.market-art-glow{background:#d4ddc1!important}
+.art-book-two{background:#31563c!important}
+.market-art-caption{color:#65765b!important}
+.market-seller-banner{
+  background:#263f30!important;
+  color:#fff!important;
+}
+.market-seller-banner .market-eyebrow{color:#d5bd8a!important}
+.market-seller-banner p{color:#d5dfd4!important}
+.market-banner-primary{background:#e8b65c!important;color:#263629!important}
+.market-banner-secondary{border-color:#a9b7a8!important;color:#fff!important}
+.stock-label{
+  background:#edf1e5!important;
+  color:#47644d!important;
+}
+.dashboard-pill{
+  background:#eaf0e7!important;
+  color:#315d4c!important;
+}
+html[data-theme="dark"] .market-art-glow{background:#344536!important}
+html[data-theme="dark"] .market-seller-banner{background:#17251c!important}
+html[data-theme="dark"] .stock-label{background:#263b2c!important;color:#c2dfc8!important}
+html[data-theme="dark"] .dashboard-pill{background:#263b2c!important;color:#d8e8d9!important}
