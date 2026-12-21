@@ -1558,3 +1558,71 @@ html[data-theme="dark"] ::selection{background:#654536;color:#fff}
 :root[data-theme="dark"] .book-card .cover,:root[data-theme="dark"] .product-cover{background:#302724!important}
 
 @media(max-width:680px){.mobile-app-nav small{line-height:1.05;text-align:center}}
+
+
+/* PUTHAGAM Digital Library experience */
+.digital-library-page{background:var(--paper);padding:22px 0 58px}
+.digital-library-banner{position:relative;isolation:isolate;max-width:1320px;min-height:390px;margin:0 auto 38px;border-radius:18px;overflow:hidden;background:#24382d;display:flex;align-items:center;padding:clamp(28px,5vw,66px)}
+.digital-library-banner-image,.digital-library-banner-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.digital-library-banner-image{object-fit:cover;object-position:center 54%}
+.digital-library-banner-shade{z-index:-1;background:linear-gradient(90deg,rgba(19,34,25,.94) 0%,rgba(25,43,32,.83) 44%,rgba(25,43,32,.22) 100%)}
+.digital-library-banner-copy{max-width:600px;color:#fff}
+.digital-library-kicker{font-size:10px;letter-spacing:2.2px;font-weight:800;color:#e6c78d}
+.digital-library-banner h1{font:700 clamp(38px,5vw,64px)/1.04 "Playfair Display",Georgia,serif;margin:17px 0 14px;letter-spacing:-1.5px}
+.digital-library-banner h1 em{color:#e9bf72;font-style:normal}
+.digital-library-banner-copy>p{font-size:14px;line-height:1.8;color:#e3e8df;max-width:480px}
+.digital-library-banner-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:24px}
+.digital-library-learn,.digital-library-readlist-link{display:inline-flex;align-items:center;gap:15px;padding:13px 17px;border-radius:6px;font-size:11px;font-weight:800}
+.digital-library-learn{background:#e8bb70;color:#273b2d}
+.digital-library-readlist-link{border:1px solid #ffffff90;color:#fff}
+.digital-library-banner-note{position:absolute;right:25px;bottom:23px;color:#fff;background:#17251e9c;border:1px solid #ffffff42;border-radius:30px;padding:9px 14px;font-size:10px;letter-spacing:.4px}
+.digital-library-catalogue{max-width:1280px;margin:0 auto;padding:0 28px}
+.digital-library-section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.digital-library-section-head h2{font:700 clamp(25px,3vw,34px) "Playfair Display",Georgia,serif;margin:6px 0;color:var(--ink)}
+.digital-library-section-head .muted{max-width:640px}
+.digital-book-grid{align-items:stretch}
+.digital-book-card{overflow:hidden}
+.digital-book-cover{position:relative;display:flex;align-items:center;justify-content:center;background:#f5ede5}
+.digital-book-cover .cover-fallback{height:100%;width:100%}
+.digital-format-tag{position:absolute;left:10px;top:10px;background:#294c36;color:#fff;border-radius:4px;padding:5px 7px;font-size:8px;font-weight:800;letter-spacing:1px}
+.digital-card-description{font-size:11px;line-height:1.55;color:var(--muted);min-height:34px;margin:9px 0}
+.digital-card-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.digital-card-actions .btn{width:100%;font-size:10px;padding:10px 8px}
+.digital-library-empty{grid-column:1/-1}
+.subscription-info-page{padding-top:28px;padding-bottom:60px}
+.subscription-info-hero{margin:22px 0 28px;padding:clamp(24px,5vw,48px);border-radius:16px;background:linear-gradient(120deg,#f3ead8,#e4ebdd);color:#293c30}
+.subscription-info-hero .page-title{color:#293c30}
+.subscription-info-hero>p{max-width:680px;line-height:1.75}
+.subscription-status-panel{margin-top:25px;padding:20px;border:1px solid #d5d9ca;background:#fff9;border-radius:10px;max-width:600px}
+.subscription-status-panel p{font-size:12px;color:#687568;line-height:1.6}
+.subscription-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.subscription-feature-grid article{padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.subscription-feature-grid article>span{font-size:10px;font-weight:800;color:#b27a40;letter-spacing:1px}
+.subscription-feature-grid h3{font:700 18px "Playfair Display",Georgia,serif;margin:12px 0 8px}
+.subscription-feature-grid p{font-size:11px;line-height:1.7;color:var(--muted)}
+.subscription-notice{margin:20px 0}
+.readlist-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.subscription-reader-gate{padding:18px}
+.digital-reader-viewer .digital-preview-head{align-items:center}
+html[data-theme="dark"] .subscription-info-hero{background:linear-gradient(120deg,#2b2923,#243329);color:var(--ink)}
+html[data-theme="dark"] .subscription-info-hero .page-title{color:var(--ink)}
+html[data-theme="dark"] .subscription-status-panel{background:#211e1c;border-color:var(--line)}
+html[data-theme="dark"] .digital-book-cover{background:#302724}
+@media(max-width:760px){
+ .digital-library-page{padding-top:12px}
+ .digital-library-banner{min-height:480px;margin:0 12px 28px;padding:27px 22px 70px;border-radius:13px;align-items:flex-end}
+ .digital-library-banner-image{object-position:58% center}
+ .digital-library-banner-shade{background:linear-gradient(0deg,rgba(16,30,22,.96) 0%,rgba(16,30,22,.84) 48%,rgba(16,30,22,.15) 100%)}
+ .digital-library-banner h1{font-size:42px}
+ .digital-library-banner-copy>p{font-size:12px}
+ .digital-library-banner-actions{gap:9px}
+ .digital-library-learn,.digital-library-readlist-link{font-size:10px;padding:12px}
+ .digital-library-banner-note{right:14px;bottom:12px;font-size:9px}
+ .digital-library-catalogue{padding:0 16px}
+ .digital-library-section-head{align-items:flex-start;flex-direction:column}
+ .digital-library-section-head>.btn{align-self:flex-start}
+ .subscription-feature-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .subscription-feature-grid article{padding:15px}
+ .readlist-toolbar{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){.subscription-feature-grid{grid-template-columns:1fr}.digital-library-banner{min-height:500px}}
