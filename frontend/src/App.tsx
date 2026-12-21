@@ -11,7 +11,7 @@ export default function App() {
       <header className="border-b border-[#d9d1bf] bg-[#fffdf7]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <a className="flex items-center gap-3 font-semibold tracking-[0.16em]" href="#home" aria-label="PUTHAGAM home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#214b3d] text-xl text-white" aria-hidden="true">પ</span>
+            <img className="h-10 w-10 rounded-xl object-cover" src="/puthagam-logo.svg" alt="" />
             <span>PUTHAGAM</span>
           </a>
           <span className="text-sm text-[#65766b]">Your bookshelf, connected</span>
