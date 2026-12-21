@@ -3,7 +3,7 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5";
 import { PDFDocument } from "npm:pdf-lib@1.17.1";
 
 const FIREBASE_PROJECT_ID = "puthagam-fc33b";
-const FIREBASE_ISSUER = \`https://securetoken.google.com/\${FIREBASE_PROJECT_ID}\`;
+const FIREBASE_ISSUER = "https://securetoken.google.com/" + FIREBASE_PROJECT_ID;
 const FIREBASE_KEYS = createRemoteJWKSet(new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"));
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const allowedOrigins = new Set(["https://puthagam.netlify.app", "https://puthagam1.netlify.app"]);
@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
     }
 
     const safeName = file.name.replace(/[^a-z0-9._-]/gi, "_").slice(-100) || (isCover ? "cover" : "manuscript.pdf");
-    const path = \`\${uid}/\${crypto.randomUUID()}-\${safeName}\`;
+    const path = uid + "/" + crypto.randomUUID() + "-" + safeName;
     const bytes = new Uint8Array(await file.arrayBuffer());
 
     if (isCover) {
@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
     const previewBytes = await previewPdf.save();
     if (previewBytes.byteLength > 20 * 1024 * 1024) throw new Error("The generated sample is too large. Please reduce the PDF size and try again.");
 
-    const previewPath = \`\${uid}/\${crypto.randomUUID()}-sample.pdf\`;
+    const previewPath = uid + "/" + crypto.randomUUID() + "-sample.pdf";
     const { error: previewError } = await supabase.storage.from("publishing-previews").upload(previewPath, previewBytes, {
       contentType: "application/pdf",
       upsert: false,
