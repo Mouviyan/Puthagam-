@@ -1519,3 +1519,102 @@ html[data-theme="dark"] .market-art-caption{color:#c1b5a7}
  .art-book-one{transform:rotate(-13deg) translate(-75px,4px)}
  .art-book-three{transform:rotate(16deg) translate(75px,10px)}
 }
+
+
+/* PUTHAGAM home-page layout and cover fallback corrections */
+.mobile-menu{display:none!important}
+.account-menu{position:absolute;top:calc(100% + 8px);right:4%;z-index:55;min-width:230px;max-width:min(320px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:var(--surface,#fff);border:1px solid var(--line);border-radius:12px;padding:9px;box-shadow:0 18px 45px #241b1722}
+.account-menu[hidden]{display:none!important}
+.account-menu a{display:block;padding:11px 12px;border-radius:8px;font-size:12px}
+.account-menu a:hover{background:var(--cream);color:var(--brand-red)}
+.cover{width:100%;min-width:0;height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cover>img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;padding:10px}
+.cover>img:not([hidden])+.cover-fallback{display:none}
+.cover>img[hidden]+.cover-fallback{display:flex}
+.cover>.cover-fallback{width:min(118px,82%);height:160px;min-height:0;flex:0 1 auto}
+.market-home{width:100%;min-width:0;overflow:hidden}
+.market-hero{width:100%;min-width:0}
+.market-hero-copy,.market-hero-art{min-width:0}
+.market-category-wrap,.market-shelf{width:100%;min-width:0}
+.market-categories{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.market-category{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;min-width:0;min-height:94px;gap:0 11px;align-content:center}
+.market-category b,.market-category>span:last-child{min-width:0;overflow-wrap:anywhere}
+.market-book-row{display:grid!important;grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:220px!important;gap:14px!important;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;align-items:stretch;padding:2px 2px 14px}
+.market-book-row>.book-card{display:flex!important;flex-direction:column!important;width:220px!important;max-width:220px!important;min-width:0!important;height:auto!important;min-height:0!important;align-self:start;overflow:hidden}
+.market-book-row>.book-card>.cover{width:100%;height:185px;min-height:185px;flex:0 0 185px;padding:8px}
+.market-book-row>.book-card>.cover>img{width:100%;height:100%;padding:0;object-fit:contain}
+.market-book-row>.book-card>.cover>.cover-fallback{width:118px;height:160px;flex:0 1 auto}
+.market-book-row>.book-card>.book-info{min-width:0;flex:1 1 auto}
+@media(max-width:760px){
+ .mobile-menu{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+ .account-menu{right:12px;top:calc(100% + 6px)}
+ .market-hero{grid-template-columns:minmax(0,1fr);padding:36px 20px 28px;gap:8px}
+ .market-category-wrap,.market-shelf{padding-left:16px;padding-right:16px}
+ .market-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .market-category{min-height:80px;padding:12px;grid-template-columns:34px minmax(0,1fr)!important;column-gap:8px}
+ .market-book-row{grid-auto-columns:180px!important}
+ .market-book-row>.book-card{width:180px!important;max-width:180px!important}
+ .market-book-row>.book-card>.cover{height:165px;min-height:165px;flex-basis:165px}
+}
+@media(min-width:761px) and (max-width:1020px){
+ .market-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .market-book-row{grid-auto-columns:205px!important}
+ .market-book-row>.book-card{width:205px!important;max-width:205px!important}
+}
+
+/* Ensure failed/empty cover images leave layout and reveal fallback artwork */
+.cover>img[hidden]{display:none!important}
+
+
+/* Admin workspace refresh: clear task navigation, overview metrics and responsive layouts */
+.admin-workspace{display:grid;grid-template-columns:244px minmax(0,1fr);gap:22px;align-items:start;margin:24px 0 48px}
+.admin-section-nav{display:grid;grid-template-columns:1fr;gap:5px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface,white);position:sticky;top:88px;box-shadow:0 8px 24px #241b1708}
+.admin-section-nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:650;transition:background .16s ease,color .16s ease}
+.admin-section-nav a:hover{background:var(--cream)}
+.admin-section-nav a.active{background:#eaf0e7;color:#315d4c}
+.admin-section-nav a b{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#a9443e;color:white;font-size:11px}
+.admin-workspace-content{min-width:0;display:grid;gap:16px}
+.admin-workspace-content>[hidden],.admin-overview-panel[hidden]{display:none!important}
+.admin-workspace-content>.panel{padding:clamp(18px,2.5vw,28px);margin:0;border-radius:14px}
+.admin-overview-panel{padding:clamp(20px,3vw,32px)!important}
+.admin-overview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.admin-overview-heading h2{font-family:var(--font-display,inherit);font-size:clamp(23px,3vw,32px);margin:8px 0}
+.admin-overview-heading p{margin:0;max-width:600px}
+.admin-live-label{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;font-weight:650;white-space:nowrap}
+.admin-live-label:before{content:"";width:7px;height:7px;border-radius:50%;background:#4b946c}
+.admin-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:24px 0 28px}
+.admin-metric-grid>div{min-width:0;padding:16px;border:1px solid var(--line);border-radius:11px;background:var(--cream)}
+.admin-metric-grid span,.admin-metric-grid small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.admin-metric-grid strong{display:block;margin:8px 0 5px;font-size:27px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.admin-task-heading{margin:0 0 12px;font-size:16px}
+.admin-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:0}
+.admin-quick-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:18px;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--ink);background:var(--surface,white);transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.admin-quick-grid a:hover{border-color:var(--brand-green,#55745c);transform:translateY(-2px);box-shadow:0 8px 22px #241b1710}
+.admin-quick-grid a b{font-size:14px;color:#315d4c}
+.admin-quick-grid a span{font-size:12px;line-height:1.55;color:var(--muted)}
+.admin-quick-grid a em{margin-top:auto;padding-top:5px;font-style:normal;font-size:11px;font-weight:700;color:var(--brand-red,#a9443e)}
+.admin-workspace-content>.panel>h3{margin-top:0;margin-bottom:16px}
+.admin-workspace-content .table-wrap{max-width:100%;overflow-x:auto}
+.admin-workspace-content .admin-shipment-card{margin:0 0 12px}
+html[data-theme="dark"] .admin-section-nav,html[data-theme="dark"] .admin-quick-grid a{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .admin-section-nav a.active{background:#263b2c;color:#d8e8d9}
+html[data-theme="dark"] .admin-section-nav a:hover{background:#263b2c}
+html[data-theme="dark"] .admin-quick-grid a b{color:#c3d7bd}
+html[data-theme="dark"] .admin-metric-grid>div{background:var(--surface)}
+@media(max-width:900px){
+ .admin-workspace{grid-template-columns:1fr;gap:12px}
+ .admin-section-nav{position:static;display:flex;overflow-x:auto;gap:6px;padding:8px;scrollbar-width:thin}
+ .admin-section-nav a{flex:0 0 auto;white-space:nowrap;padding:10px 12px;font-size:12px}
+ .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .admin-workspace{margin-top:16px}
+ .admin-overview-heading{display:block}
+ .admin-live-label{margin-top:12px}
+ .admin-quick-grid{grid-template-columns:1fr}
+ .admin-quick-grid a{padding:15px}
+ .admin-metric-grid{gap:8px;margin:18px 0 22px}
+ .admin-metric-grid>div{padding:12px}
+ .admin-metric-grid strong{font-size:23px}
+ .admin-section-nav a{font-size:11px;padding:10px}
+}
