@@ -1626,3 +1626,177 @@ html[data-theme="dark"] .digital-book-cover{background:#302724}
  .readlist-toolbar{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:420px){.subscription-feature-grid{grid-template-columns:1fr}.digital-library-banner{min-height:500px}}
+
+
+/* =========================================================
+   PUTHAGAM VISUAL SYSTEM — editorial bookstore refresh
+   Keeps the existing homepage structure and all app behaviour.
+   ========================================================= */
+:root{
+ --ink:#26332a;--muted:#69766c;--paper:#fbf8f1;--cream:#f3eddf;
+ --line:#e8e0d2;--brand-red:#a7473d;--rust:#bd7148;--gold:#d9ad63;
+ --forest:#294b38;--surface:#fffefa;--shadow:0 16px 42px rgba(39,54,42,.09);
+ --radius:16px;
+}
+body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.topbar{height:76px;padding-inline:clamp(18px,5vw,76px);background:rgba(255,253,248,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(224,214,198,.8);box-shadow:0 8px 28px rgba(36,48,39,.045)}
+.brand{letter-spacing:1.6px}
+.topbar nav{gap:clamp(14px,2vw,30px);font-weight:600}
+.topbar nav a{padding:10px 0;position:relative;transition:color .2s}
+.topbar nav a.active:after,.topbar nav a:hover:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:var(--rust);border-radius:5px}
+.header-link,.account-link{border-radius:999px;transition:transform .2s,box-shadow .2s}
+.header-link:hover,.account-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px #26362918}
+#app{min-height:62vh}
+.container{max-width:1280px;padding:clamp(30px,4.5vw,64px) clamp(18px,3vw,34px)}
+.page-title{color:var(--ink);font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-1.2px;margin:10px 0}
+.eyebrow{color:var(--rust);font-size:10px;letter-spacing:1.8px}
+.section-head{margin-bottom:26px}
+.section-head .page-title{max-width:760px}
+.muted{color:var(--muted)}
+.btn{min-height:44px;border-radius:999px;padding:12px 20px;letter-spacing:.1px;box-shadow:0 2px 0 transparent}
+.btn.primary,.account-link{background:var(--forest);border-color:var(--forest);color:#fff}
+.btn.primary:hover,.account-link:hover{background:#1e3b2b;border-color:#1e3b2b}
+.btn.soft{background:#f3e5d1;color:#68472e}
+.btn.secondary{border-color:#d9d1c3;background:#fffdf8;color:var(--ink)}
+.search,.toolbar select,.field input,.field select,.field textarea{border-radius:12px;border-color:#e3dacb;background:#fffefa;min-height:44px}
+.search:focus-within,.field input:focus,.field select:focus,.field textarea:focus{border-color:#b7794d;box-shadow:0 0 0 4px rgba(183,121,77,.11);outline:0}
+.panel,.side-panel,.summary,.notice{border-radius:var(--radius);border-color:var(--line);box-shadow:0 5px 22px rgba(39,54,42,.045)}
+.panel{padding:clamp(18px,2.2vw,28px);background:var(--surface)}
+.panel h3{font-size:21px}
+.side-panel{padding:18px;background:#fffefa}
+.side-panel h3{font-size:19px}
+.side-panel a.active,.side-panel a:hover,.side-panel button:hover{background:#edf1e7;color:var(--forest)}
+.page-layout{gap:26px;grid-template-columns:245px minmax(0,1fr)}
+.content-panel{min-width:0}
+.book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.book-card{border:1px solid #e9e1d5;border-radius:14px;background:#fffefa;box-shadow:0 5px 18px rgba(38,51,42,.045);transition:transform .24s,box-shadow .24s,border-color .24s}
+.book-card:hover{transform:translateY(-5px);border-color:#d8c8b2;box-shadow:0 18px 38px rgba(38,51,42,.12)}
+.cover{height:230px;background:linear-gradient(145deg,#f3eee4,#e9e3d7)}
+.cover img{transition:transform .35s ease}
+.book-card:hover .cover img{transform:scale(1.045)}
+.cover-fallback{border-radius:3px 7px 7px 3px;box-shadow:8px 12px 22px #20180f2c;border-left:5px solid #ffffff3d}
+.book-info{padding:16px}
+.book-info h3{font-size:18px;line-height:1.25}
+.book-info .category{letter-spacing:1.3px}
+.book-prices{gap:8px;flex-wrap:wrap}
+.book-prices b{color:var(--forest)}
+.stock-label{border-radius:999px;background:#edf3e9;padding:5px 8px;color:#42644a;font-size:9px}
+.card-actions{gap:8px}
+.card-actions .btn{border-radius:999px}
+.chips{gap:9px}
+.chip{border-radius:999px;padding:9px 15px;background:#fffefa;border-color:#e5dccd}
+.chip.active{background:var(--forest);border-color:var(--forest)}
+.product-layout{gap:clamp(24px,4vw,54px)}
+.product-cover{border-radius:18px;background:linear-gradient(145deg,#f0e8da,#e4e8dc);box-shadow:inset 0 0 0 1px #fff}
+.product-details h1{color:var(--ink)}
+.price-row>div{border-radius:13px;background:#f5f0e5;border-color:#e9dfce}
+.detail-box{border-radius:14px;background:#f3f0e7;border-color:#e8dfd0}
+.data-table{font-size:12px}
+.data-table th{letter-spacing:1.1px}
+.data-table th,.data-table td{padding:15px 12px}
+.data-table tbody tr:hover{background:#faf7f0}
+.status{border-radius:999px;padding:6px 10px;font-weight:700}
+.summary{background:#f4f0e6;border:1px solid #e7ddcc}
+.footer{background:#202e25;padding:52px clamp(20px,7vw,100px) 20px}
+.footer-main{gap:42px}
+.footer-main b{color:#f1e8d8;letter-spacing:.4px}
+.footer-main>div:not(:first-child) a{font-size:11px;transition:color .2s,transform .2s}
+.footer-main>div:not(:first-child) a:hover{color:#e8bd78;transform:translateX(3px)}
+.footer-bottom{border-color:#ffffff25}
+.toast{border-radius:999px;box-shadow:0 12px 32px #0003}
+.modal{border-radius:20px;box-shadow:0 24px 80px #0004}
+.empty{background:#fffdf8;border-radius:16px;padding:58px 25px}
+.feature{border-radius:15px;background:#fffefa;box-shadow:0 5px 20px rgba(38,51,42,.04)}
+.feature-grid{gap:18px}
+.feature .ficon{width:48px;height:48px;display:grid;place-items:center;background:#f3eee3;border-radius:14px}
+.dashboard-shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.dashboard-panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.dashboard-pill{border-radius:999px;background:#edf1e7;color:#385b40;padding:7px 12px;font-size:10px;font-weight:800}
+.admin-quick-grid{gap:14px}
+.admin-quick-grid>a{border:1px solid var(--line);border-radius:14px;background:#fffefa;padding:18px;transition:transform .2s,box-shadow .2s}
+.admin-quick-grid>a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+/* Keep the same home-page content order and two-column hero; elevate its art with photography. */
+.market-home{background:#fbf9f3}
+.market-hero{max-width:100%;padding:clamp(36px,5vw,70px) clamp(24px,6vw,88px);min-height:420px;gap:clamp(24px,4vw,60px);background:linear-gradient(105deg,#f3f0e4 0%,#f3f0e4 48%,#e6ebdf 100%)}
+.market-hero-copy{max-width:620px}
+.market-hero h1{font-size:clamp(46px,5.4vw,72px);letter-spacing:-2.4px}
+.market-hero-copy>p{font-size:15px;max-width:470px}
+.market-search{border-radius:12px;border-color:#d9dfd2;box-shadow:0 12px 30px #26362912}
+.market-search-button{border-radius:8px;background:var(--forest);padding:13px 22px}
+.market-hero-art{height:320px;border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#1e3428a6,#1e34284d),url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85") center/cover;box-shadow:0 22px 50px #26362924}
+.market-art-glow{background:#e9d5ad55;backdrop-filter:blur(1px)}
+.market-art-book{width:136px;height:196px;border-radius:4px 8px 8px 4px;box-shadow:12px 18px 28px #101b1570;border-left:6px solid #ffffff55}
+.market-art-caption{right:18px;bottom:15px;background:#17291fc9;color:#f7ecd9;padding:8px 12px;border-radius:999px}
+.market-category-wrap,.market-shelf{max-width:1320px}
+.market-category-wrap{padding-top:42px}
+.market-category{border-radius:14px;min-height:104px;padding:18px 20px;transition:transform .22s,box-shadow .22s}
+.market-category:hover{transform:translateY(-4px);box-shadow:0 14px 28px #26362918}
+.market-shelf{margin-top:42px}
+.market-shelf-head h2,.market-category-head h2{font-size:clamp(23px,2.5vw,30px)}
+.market-book-row{grid-auto-columns:230px;gap:18px}
+.market-book-row .book-card{border-radius:14px}
+.market-book-row .cover{height:205px}
+.market-seller-banner{border-radius:18px;position:relative;background:linear-gradient(100deg,#243d2e 0%,#294b38 58%,#1d3025 100%);box-shadow:0 18px 42px #26362920}
+.market-seller-banner:after{content:"";position:absolute;inset:0 0 0 auto;width:42%;opacity:.18;background:url("https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80") center/cover;mask-image:linear-gradient(90deg,transparent,#000)}
+.market-seller-banner>div{position:relative;z-index:1}
+.market-seller-banner h2{font-size:clamp(28px,3vw,38px)}
+/* Consistent photographic page headers for buy/rent catalogue and reader workspaces. */
+.container:has(>.section-head)>.section-head{position:relative;isolation:isolate;min-height:150px;padding:25px 260px 24px 26px;border:1px solid #e7e0d3;border-radius:18px;background:linear-gradient(90deg,#f3f0e6 0%,#f3f0e6 64%,#e3e9dd 100%);overflow:hidden}
+.container:has(>.section-head)>.section-head:after{content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:34%;background:linear-gradient(90deg,#e7eadf00,#233b2c33),url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80") center/cover}
+.container:has(>.section-head)>.section-head .page-title{margin:8px 0}
+.container:has(>.section-head)>.section-head .muted{max-width:650px}
+.digital-library-banner{border-radius:22px;box-shadow:0 20px 50px #17251e22}
+.digital-library-banner-image{filter:saturate(.82)}
+.digital-library-banner-shade{background:linear-gradient(90deg,rgba(19,34,25,.94) 0%,rgba(25,43,32,.78) 48%,rgba(25,43,32,.16) 100%)}
+.digital-library-banner-actions a{border-radius:999px}
+.digital-book-card,.review-card{border-radius:15px}
+.subscription-info-hero,.publishing-intro,.owner-welcome{border-radius:18px}
+input,select,textarea{accent-color:var(--forest)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+@media(max-width:900px){
+ .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .page-layout{grid-template-columns:205px minmax(0,1fr)}
+ .market-hero{padding-inline:5%}
+}
+@media(max-width:760px){
+ .topbar{height:68px;padding-inline:14px}
+ .top-actions{gap:5px}
+ .header-link,.account-link{padding:8px 10px}
+ .container{padding:30px 16px}
+ .container:has(>.section-head)>.section-head{min-height:unset;padding:22px 18px 125px}
+ .container:has(>.section-head)>.section-head:after{top:auto;left:0;right:0;bottom:0;width:100%;height:112px;background-position:center 54%}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .cover{height:175px}
+ .book-info{padding:12px}
+ .book-info h3{font-size:15px}
+ .market-hero{grid-template-columns:1fr;padding:34px 20px 24px;gap:16px}
+ .market-hero h1{font-size:clamp(39px,11vw,48px)}
+ .market-hero-art{height:220px;border-radius:16px}
+ .market-art-book{width:112px;height:160px;padding:14px 12px}
+ .market-art-book b{font-size:20px}
+ .market-category-wrap,.market-shelf{padding-inline:16px}
+ .market-category-wrap{padding-top:28px}
+ .market-categories{gap:9px}
+ .market-category{min-height:84px;padding:12px;border-radius:12px}
+ .market-shelf{margin-top:30px}
+ .market-book-row{grid-auto-columns:185px;gap:12px}
+ .market-book-row .cover{height:170px}
+ .market-seller-banner{margin:28px 16px 0;padding:25px 20px}
+ .market-banner-mark{font-size:76px}
+ .page-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ .side-panel{border-radius:13px}
+ .panel{padding:16px}
+ .product-cover{height:290px}
+ .dashboard-panel-head{align-items:flex-start;flex-direction:column}
+ .footer{padding:38px 20px 18px}
+}
+@media(max-width:390px){
+ .book-grid{gap:8px}
+ .cover{height:150px}
+ .book-info{padding:9px}
+ .book-info h3{font-size:14px}
+ .book-prices{align-items:flex-start}
+ .card-actions{flex-direction:column}
+ .card-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.book-card,.market-category,.market-category:hover,.btn{transition:none!important}}
