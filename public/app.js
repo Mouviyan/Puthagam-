@@ -151,42 +151,43 @@ function admin(){
 }
 
 function adminWorkspace(section='overview'){
- const temp=document.createElement('div');
- temp.innerHTML=admin();
- const root=temp.firstElementChild;
- if(!root||!isAdmin())return temp.innerHTML;
- const panels=[...root.querySelectorAll(':scope > section.panel')];
- const keys=['listings','approvals','rental-tracking','purchase-tracking','reviews','publishing'];
- const labels=['Book listings','Rental approvals','Rental tracking','Purchase tracking','Ratings & reviews','Publishing approvals'];
- const pending=books.filter(b=>b.listingType==='rent'&&b.listingStatus==='pending').length;
- const activeOrders=allOrders.filter(x=>!['delivered','cancelled'].includes(String(x.status||'').toLowerCase())).length;
- const pendingPublishing=publishingSubmissions.filter(x=>x.status==='pending').length;
- const overview=document.createElement('section');
- overview.className='panel admin-overview-panel';
- overview.innerHTML='<h3>Management overview</h3><p class="muted">Choose a workspace to manage one area at a time.</p><div class="admin-quick-grid"><a href="#/admin/listings"><b>Book listings</b><span>'+books.length+' listings</span></a><a href="#/admin/approvals"><b>Rental approvals</b><span>'+pending+' waiting for review</span></a><a href="#/admin/rental-tracking"><b>Rental tracking</b><span>'+allRequests.length+' rental requests</span></a><a href="#/admin/purchase-tracking"><b>Purchase tracking</b><span>'+activeOrders+' active orders · Delivered orders excluded</span></a><a href="#/admin/reviews"><b>Ratings & reviews</b><span>'+reviews.length+' reader reviews</span></a><a href="#/admin/publishing"><b>Publishing approvals</b><span>'+pendingPublishing+' submissions awaiting review</span></a></div>';
- const nav=document.createElement('nav');
- nav.className='admin-section-nav';
- nav.setAttribute('aria-label','Admin sections');
- const items=[['overview','Overview'],...keys.map((key,i)=>[key,labels[i]])];
- nav.innerHTML=items.map(([key,label])=>'<a class="'+(section===key?'active':'')+'" href="#/admin/'+key+'"><span>'+label+'</span>'+(key==='approvals'&&pending?'<b>'+pending+'</b>':key==='purchase-tracking'&&activeOrders?'<b>'+activeOrders+'</b>':key==='publishing'&&pendingPublishing?'<b>'+pendingPublishing+'</b>':'')+'</a>').join('');
- panels.forEach((panel,i)=>{
-  if(i===3){
-   [...panel.querySelectorAll('.admin-shipment-card')].forEach(card=>{if(card.textContent.toLowerCase().includes('current stage: delivered'))card.remove()});
-   if(!panel.querySelector('.admin-shipment-card'))panel.insertAdjacentHTML('beforeend','<p class="muted">No active purchase orders. Delivered orders are excluded.</p>');
-  }
-  panel.hidden=i===6?section!=='publishing':keys[i]!==section;
- });
- if(!keys.includes(section)&&section!=='overview')section='overview';
- overview.hidden=section!=='overview';
- if(section==='overview')panels.forEach(p=>p.hidden=true);
- const workspace=document.createElement('div');
- workspace.className='admin-workspace';
- const content=document.createElement('div');
- content.className='admin-workspace-content';
- content.append(overview,...panels);
- workspace.append(nav,content);
- root.append(workspace);
- return root.outerHTML;
+  const temp=document.createElement('div');
+  temp.innerHTML=admin();
+  const root=temp.firstElementChild;
+  if(!root||!isAdmin())return temp.innerHTML;
+  const panels=[...root.querySelectorAll(':scope > section.panel')];
+  const keys=['listings','approvals','rental-tracking','purchase-tracking','reviews','publishing','subscriptions'];
+  const labels=['Book listings','Rental approvals','Rental tracking','Purchase orders','Ratings & reviews','Publishing approvals','Subscriptions'];
+  const pendingRentals=books.filter(b=>b.listingType==='rent'&&b.listingStatus==='pending').length;
+  const pendingPhysical=books.filter(b=>!b.digital&&b.listingType==='sell'&&b.listingStatus==='pending').length;
+  const pendingPublishing=publishingSubmissions.filter(x=>x.status==='pending').length;
+  const activeOrders=allOrders.filter(x=>!['delivered','cancelled'].includes(String(x.status||'').toLowerCase())).length;
+  const activeRentals=allRequests.filter(x=>!['returned','cancelled'].includes(String(x.status||'').toLowerCase())).length;
+  if(!keys.includes(section))section='overview';
+  const overview=document.createElement('section');
+  overview.className='panel admin-overview-panel';
+  overview.innerHTML='<div class="admin-overview-heading"><div><span class="eyebrow">WORKSPACE OVERVIEW</span><h2>Good to have you here.</h2><p class="muted">Choose a task area. Each workspace keeps its tools and records together.</p></div><span class="admin-live-label">Admin access active</span></div><div class="admin-metric-grid"><div><span>Book listings</span><strong>'+books.length+'</strong><small>'+pendingPhysical+' awaiting review</small></div><div><span>Rental requests</span><strong>'+allRequests.length+'</strong><small>'+activeRentals+' active</small></div><div><span>Purchase orders</span><strong>'+allOrders.length+'</strong><small>'+activeOrders+' active</small></div><div><span>Items needing review</span><strong>'+(pendingRentals+pendingPhysical+pendingPublishing)+'</strong><small>Across physical, rental and digital</small></div></div><h3 class="admin-task-heading">Workspaces</h3><div class="admin-quick-grid"><a href="#/admin/listings"><b>Book listings</b><span>View, enable, disable or remove marketplace books.</span><em>'+books.length+' total listings</em></a><a href="#/admin/approvals"><b>Rental approvals</b><span>Review seller submissions and set the approved weekly price.</span><em>'+pendingRentals+' waiting</em></a><a href="#/admin/rental-tracking"><b>Rental tracking</b><span>Update rental progress and customer-facing shipment notes.</span><em>'+activeRentals+' active requests</em></a><a href="#/admin/purchase-tracking"><b>Purchase orders</b><span>Manage order progress and delivery updates.</span><em>'+activeOrders+' active orders</em></a><a href="#/admin/reviews"><b>Ratings & reviews</b><span>Read customer feedback and moderate inappropriate reviews.</span><em>'+reviews.length+' reviews</em></a><a href="#/admin/publishing"><b>Publishing approvals</b><span>Review digital book submissions before publishing.</span><em>'+pendingPublishing+' waiting</em></a><a href="#/admin/subscriptions"><b>Subscriptions</b><span>Activate the three-month preview access for a member.</span><em>Member access tools</em></a></div>';
+  const nav=document.createElement('nav');
+  nav.className='admin-section-nav';
+  nav.setAttribute('aria-label','Admin workspaces');
+  const items=[['overview','Overview'],...keys.map((key,i)=>[key,labels[i]])];
+  nav.innerHTML=items.map(([key,label])=>'<a class="'+(section===key?'active':'')+'" '+(section===key?'aria-current="page"':'')+' href="#/admin/'+key+'"><span>'+label+'</span>'+(key==='approvals'&&pendingRentals?'<b>'+pendingRentals+'</b>':key==='purchase-tracking'&&activeOrders?'<b>'+activeOrders+'</b>':key==='publishing'&&pendingPublishing?'<b>'+pendingPublishing+'</b>':'')+'</a>').join('');
+  panels.forEach((panel,i)=>{
+   panel.hidden=section!==keys[i];
+   if(i===3&&section==='purchase-tracking'){
+    [...panel.querySelectorAll('.admin-shipment-card')].forEach(card=>{if(card.textContent.toLowerCase().includes('current stage: delivered'))card.remove()});
+    if(!panel.querySelector('.admin-shipment-card'))panel.insertAdjacentHTML('beforeend','<p class="muted">No active purchase orders. Delivered orders are excluded.</p>');
+   }
+  });
+  overview.hidden=section!=='overview';
+  const workspace=document.createElement('div');
+  workspace.className='admin-workspace';
+  const content=document.createElement('div');
+  content.className='admin-workspace-content';
+  content.append(overview,...panels);
+  workspace.append(nav,content);
+  root.append(workspace);
+  return root.outerHTML;
 }
 
 window.adminApproveDigitalBook=async id=>{if(!isAdmin())return toast('Admin access required');const x=publishingSubmissions.find(v=>v.id===id&&v.status==='pending');if(!x)return toast('Submission is no longer pending.');if(!x.originalStoragePath||!x.previewStoragePath)return toast('This submission is missing its PDF files. Ask the author to resubmit.');try{await setDoc(doc(db,'books',id),{title:x.title,author:x.author,category:x.category,condition:'Digital edition',listingType:'sell',listingStatus:'approved',price:Number(x.price),rent:0,description:x.description,coverUrl:x.coverUrl||'',ownerUid:x.ownerUid,sellerName:x.sellerName||'PUTHAGAM author',available:true,quantity:1,digital:true,bookFormat:'digital',pageCount:x.pageCount,previewPages:x.previewPages||10,digitalOriginalStoragePath:x.originalStoragePath,digitalPreviewStoragePath:x.previewStoragePath,createdAt:x.createdAt||serverTimestamp(),approvedAt:serverTimestamp()});await updateDoc(doc(db,'publishingSubmissions',id),{status:'approved',approvedAt:serverTimestamp()});await refreshData();render();toast('Digital book approved and published')}catch(e){toast(err(e))}};
