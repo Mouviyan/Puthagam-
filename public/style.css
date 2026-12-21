@@ -1544,6 +1544,6 @@ html[data-theme="dark"] .toast{background:#e8dfd6;color:#211e1c}
 html[data-theme="dark"] ::selection{background:#654536;color:#fff}
 
 /* Staging alignment: use the supplied PUTHAGAM homepage design and preserve hidden cover fallbacks. */
-@media(min-width:761px){.mobile-menu{display:none!important}}
+@media(min-width:761px){.mobile-menu{display:inline-flex!important}}
 @media(max-width:760px){.mobile-menu{display:inline-flex!important}}
 .cover img[hidden]{display:none!important}
