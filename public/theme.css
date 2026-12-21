@@ -1,0 +1,24 @@
+/* PUTHAGAM design refresh. Delete the <link> in index.html to undo. */
+:root{--paper:#fbf7f1;--cream:#f5ebdf;--line:#eadccd;--brand-red:#a82f36;--radius:18px;--lift:0 2px 6px #3a241a0d,0 14px 32px #3a241a12}
+:root[data-theme="dark"]{--brand-red:#e16a60;--lift:0 14px 32px #0006}
+body{-webkit-font-smoothing:antialiased;line-height:1.6}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.topbar{box-shadow:0 1px 0 var(--line),0 6px 24px #3a241a0a}
+.btn{border-radius:999px;min-height:44px;font-weight:600;transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--lift);filter:brightness(1.04)}
+.btn:active{transform:none}
+.panel,.book-card,.service-card,.founder-card,.review-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--lift)}
+.book-card{overflow:hidden;transition:transform .22s,box-shadow .22s}
+.book-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px #3a241a24}
+.book-card .cover{overflow:hidden}
+.book-card .cover img{transition:transform .35s}
+.book-card:hover .cover img{transform:scale(1.04)}
+.field input,.field select,.field textarea,.search,.toolbar select{border-radius:12px;border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.eyebrow{letter-spacing:.14em;font-weight:700}
+.empty{border:1px dashed var(--line);border-radius:var(--radius)}
+@media (max-width:700px){
+ .mobile-app-nav{border-radius:22px 22px 0 0;box-shadow:0 -8px 28px #3a241a1f;padding-bottom:env(safe-area-inset-bottom)}
+ .book-card:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
