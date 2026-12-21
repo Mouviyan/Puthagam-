@@ -1,6 +1,6 @@
 /* PUTHAGAM design refresh. Delete the <link> in index.html to undo. */
-:root{--paper:#fbf7f1;--cream:#f5ebdf;--line:#eadccd;--brand-red:#a82f36;--radius:18px;--lift:0 2px 6px #3a241a0d,0 14px 32px #3a241a12}
-:root[data-theme="dark"]{--brand-red:#e16a60;--lift:0 14px 32px #0006}
+:root{--paper:#F8EFE1;--cream:#F2E4D2;--line:#E5D4C5;--brand-red:#B3303A;--radius:18px;--lift:0 2px 6px #3a241a0d,0 14px 32px #3a241a12}
+:root[data-theme="dark"]{--brand-red:#F09062;--lift:0 14px 32px #0006}
 body{-webkit-font-smoothing:antialiased;line-height:1.6}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
 .topbar{box-shadow:0 1px 0 var(--line),0 6px 24px #3a241a0a}
