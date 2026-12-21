@@ -562,7 +562,7 @@ button{cursor:pointer}
 }
 
 /* PUTHAGAM accessibility and layout corrections */
-:root{color-scheme:light dark}
+:root{color-scheme:light}
 .topbar{z-index:100}
 .page-layout{align-items:start}
 .side-panel{position:sticky;top:94px;max-height:calc(100vh - 110px);overflow-y:auto}
@@ -884,30 +884,6 @@ input,select,textarea{max-width:100%;min-width:0}
 :root[data-theme="dark"] .btn.secondary{background:#282321;color:#f3ebe5;border-color:#65534a}
 :root[data-theme="dark"] .btn.soft{background:#503a32;color:#ffe5d7}
 :root[data-theme="dark"] .btn.danger{background:#482a27;color:#ffc1b5;border-color:#74423a}
-
-/* Device-dark fallback for branches/builds without the saved theme selector. */
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) body{background:#171516;color:#f3ebe5}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .topbar,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .panel,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .book-card,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .feature,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .side-panel,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .service-card,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .modal,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .account-menu,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .notification-panel{background:#211e1d;color:#f3ebe5;border-color:#493b35}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .hero,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .detail-box,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .summary,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .notice{background:#292321;color:#e9ddd5}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .search,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .toolbar select,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .field input,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .field select,
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .field textarea{background:#211e1d;color:#f3ebe5;border-color:#493b35}
-}
 
 /* Mobile layout: predictable header rows, readable controls and no sideways overflow. */
 #app,.content-panel,.panel,.dashboard-panel,.product-details{min-width:0}
