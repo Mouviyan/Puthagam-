@@ -7,6 +7,9 @@ const FIREBASE_ISSUER = "https://securetoken.google.com/" + FIREBASE_PROJECT_ID;
 const FIREBASE_KEYS = createRemoteJWKSet(new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"));
 const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const allowedOrigins = new Set(["https://puthagam.netlify.app", "https://puthagam1.netlify.app"]);
+function isAllowedOrigin(origin: string) {
+  return allowedOrigins.has(origin) || /^https:\/\/[a-z0-9-]+--puthagam\.netlify\.app$/.test(origin);
+}
 
 function headers(origin: string) {
   return {
@@ -22,7 +25,7 @@ function json(data: unknown, status: number, cors: Record<string, string>) {
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin") || "";
-  if (origin && !allowedOrigins.has(origin)) return new Response("Origin not allowed", { status: 403 });
+  if (origin && !isAllowedOrigin(origin)) return new Response("Origin not allowed", { status: 403 });
   const cors = headers(origin || "https://puthagam.netlify.app");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: cors });
