@@ -1800,3 +1800,69 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
  .card-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.book-card,.market-category,.market-category:hover,.btn{transition:none!important}}
+
+
+/* PUTHAGAM LOGO PALETTE — final brand-colour correction */
+:root{
+ --ink:#181C1E;--muted:#596164;--paper:#F8EFE1;--cream:#F2E4D2;
+ --line:#E5D4C5;--brand-red:#B3303A;--rust:#F09062;--gold:#D9A85F;
+ --forest:#B3303A;--surface:#FFFAF4;
+}
+.btn.primary,.account-link,.market-search-button,.chip.active{
+ background:#B3303A!important;border-color:#B3303A!important;color:#fff!important;
+}
+.btn.primary:hover,.account-link:hover,.market-search-button:hover{
+ background:#922630!important;border-color:#922630!important;
+}
+.side-panel a.active,.side-panel a:hover,.side-panel button:hover{
+ background:#F8D8C5!important;color:#922630!important;
+}
+.book-prices b,.eyebrow,.market-eyebrow,.market-category-icon{color:#B3303A}
+.stock-label,.dashboard-pill{
+ background:#F8D8C5!important;color:#922630!important;
+}
+.footer,.market-seller-banner{
+ background:linear-gradient(110deg,#181C1E 0%,#4A2025 100%)!important;
+}
+.market-hero{
+ background:linear-gradient(110deg,#F8EFE1 0%,#F2E4D2 58%,#F8D8C5 100%)!important;
+}
+.market-hero h1,.market-category-head h2,.market-shelf-head h2{color:#181C1E}
+.market-search-button{background:#B3303A!important}
+.market-hero-links a,.market-category-head>a,.market-view-all{color:#922630!important}
+.market-category,.market-category-1,.market-category-2,.market-category-3,.market-category-4{
+ background:#F2E4D2!important;border-color:#E5D4C5!important;
+}
+.market-art-glow{background:#F0906244!important}
+.container:has(>.section-head)>.section-head{
+ background:linear-gradient(90deg,#F8EFE1 0%,#F2E4D2 70%,#F8D8C5 100%)!important;
+}
+.container:has(>.section-head)>.section-head:after{
+ background:linear-gradient(90deg,#F2E4D200,#B3303A33),url("https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80") center/cover!important;
+}
+.digital-library-banner-shade{
+ background:linear-gradient(90deg,rgba(24,28,30,.96) 0%,rgba(74,32,37,.82) 48%,rgba(74,32,37,.18) 100%)!important;
+}
+.digital-format-tag{background:#B3303A!important}
+input,select,textarea{accent-color:#B3303A!important}
+:root[data-theme="dark"],html[data-theme="dark"]{
+ --ink:#F8EFE1;--muted:#C8BBAA;--paper:#121719;--cream:#202729;
+ --line:#394246;--brand-red:#F09062;--rust:#F3A078;--gold:#E8C17A;--forest:#F09062;
+ --surface:#202729;
+}
+html[data-theme="dark"] .market-hero{
+ background:linear-gradient(110deg,#202729 0%,#292326 65%,#3A2928 100%)!important;
+}
+html[data-theme="dark"] .market-hero h1,
+html[data-theme="dark"] .market-category-head h2,
+html[data-theme="dark"] .market-shelf-head h2{color:#F8EFE1!important}
+html[data-theme="dark"] .market-category,
+html[data-theme="dark"] .market-category-1,
+html[data-theme="dark"] .market-category-2,
+html[data-theme="dark"] .market-category-3,
+html[data-theme="dark"] .market-category-4{background:#202729!important;border-color:#394246!important}
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .market-seller-banner{background:#0D1113!important}
+html[data-theme="dark"] .side-panel a.active,
+html[data-theme="dark"] .side-panel a:hover,
+html[data-theme="dark"] .side-panel button:hover{background:#49302c!important;color:#F8EFE1!important}
