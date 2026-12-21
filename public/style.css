@@ -1561,3 +1561,6 @@ html[data-theme="dark"] .market-art-caption{color:#c1b5a7}
  .market-book-row{grid-auto-columns:205px!important}
  .market-book-row>.book-card{width:205px!important;max-width:205px!important}
 }
+
+/* Ensure failed/empty cover images leave layout and reveal fallback artwork */
+.cover>img[hidden]{display:none!important}
