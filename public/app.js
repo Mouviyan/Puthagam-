@@ -337,7 +337,7 @@ function applyPuthagamLanguage(){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
-   if(node.parentElement?.closest('script,style,textarea,input,select,option'))continue;
+   if(node.parentElement?.closest('script,style,textarea,input'))continue;
    if(node.__puthagamOriginal===undefined)node.__puthagamOriginal=node.nodeValue;
    let value=node.__puthagamOriginal;
    const entries=Object.entries(map).sort((a,b)=>b[0].length-a[0].length);
