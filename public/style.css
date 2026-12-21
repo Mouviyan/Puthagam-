@@ -1547,3 +1547,12 @@ html[data-theme="dark"] ::selection{background:#654536;color:#fff}
 @media(min-width:761px){.mobile-menu{display:inline-flex!important}}
 @media(max-width:760px){.mobile-menu{display:inline-flex!important}}
 .cover img[hidden]{display:none!important}
+
+
+/* Book-cover fit and light-theme mobile correction */
+.book-card .cover,.product-cover{display:flex;align-items:center;justify-content:center;background:#f5ede5!important;overflow:hidden}
+.book-card .cover img,.product-cover img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center;flex:0 1 auto;padding:0!important;transform:none!important}
+.book-card .cover img:not([hidden]) + .cover-fallback,.product-cover img:not([hidden]) + .cover-fallback{display:none!important}
+.book-card .cover img[hidden],.product-cover img[hidden]{display:none!important}
+.book-card .cover .cover-fallback,.product-cover .cover-fallback{flex:0 1 auto;max-width:100%;max-height:100%;}
+:root[data-theme="dark"] .book-card .cover,:root[data-theme="dark"] .product-cover{background:#302724!important}
