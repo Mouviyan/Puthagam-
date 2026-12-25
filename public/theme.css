@@ -1,24 +1,287 @@
-/* PUTHAGAM design refresh. Delete the <link> in index.html to undo. */
-:root{--paper:#F8EFE1;--cream:#F2E4D2;--line:#E5D4C5;--brand-red:#B3303A;--radius:18px;--lift:0 2px 6px #3a241a0d,0 14px 32px #3a241a12}
-:root[data-theme="dark"]{--brand-red:#F09062;--lift:0 14px 32px #0006}
-body{-webkit-font-smoothing:antialiased;line-height:1.6}
-h1,h2,h3{letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
-.topbar{box-shadow:0 1px 0 var(--line),0 6px 24px #3a241a0a}
-.btn{border-radius:999px;min-height:44px;font-weight:600;transition:transform .18s,box-shadow .18s,filter .18s}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--lift);filter:brightness(1.04)}
-.btn:active{transform:none}
-.panel,.book-card,.service-card,.founder-card,.review-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--lift)}
-.book-card{overflow:hidden;transition:transform .22s,box-shadow .22s}
-.book-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px #3a241a24}
-.book-card .cover{overflow:hidden}
-.book-card .cover img{transition:transform .35s}
-.book-card:hover .cover img{transform:scale(1.04)}
-.field input,.field select,.field textarea,.search,.toolbar select{border-radius:12px;border:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
-.eyebrow{letter-spacing:.14em;font-weight:700}
-.empty{border:1px dashed var(--line);border-radius:var(--radius)}
-@media (max-width:700px){
- .mobile-app-nav{border-radius:22px 22px 0 0;box-shadow:0 -8px 28px #3a241a1f;padding-bottom:env(safe-area-inset-bottom)}
- .book-card:hover{transform:none}
+/* PUTHAGAM design system — unified marketplace and dashboard styling */
+:root{
+ --ink:#202b24;
+ --muted:#68746b;
+ --paper:#fbf7ef;
+ --cream:#f1e7d7;
+ --brand-red:#315d4c;
+ --deep:#203a2e;
+ --peach:#f2dfd2;
+ --line:#e4d8c9;
+ --rust:#b96d51;
+ --gold:#d6ad62;
+ --surface:#fffdf8;
+ --surface-soft:#f6f0e6;
+ --radius:16px;
+ --lift:0 2px 8px #2636290d,0 14px 34px #26362912;
+ --shadow:0 18px 55px #26362912;
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root[data-theme="dark"]{
+ --ink:#edf2eb;
+ --muted:#aeb9af;
+ --paper:#151d18;
+ --cream:#202c24;
+ --brand-red:#a7c8ad;
+ --deep:#101713;
+ --peach:#46342d;
+ --line:#354239;
+ --rust:#d59a79;
+ --gold:#dfbd79;
+ --surface:#1d2821;
+ --surface-soft:#253229;
+ --lift:0 3px 10px #0003,0 16px 38px #0004;
+ --shadow:0 18px 55px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ -webkit-font-smoothing:antialiased;
+ line-height:1.6;
+ background:var(--paper);
+ color:var(--ink);
+}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#app{min-height:65vh}
+.container{max-width:1280px;margin-inline:auto;padding:clamp(28px,4.2vw,58px) clamp(16px,3vw,30px)}
+.page-title{font:700 clamp(30px,4vw,46px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.8px;margin:10px 0 12px;color:var(--ink)}
+.eyebrow{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--rust)}
+.muted{color:var(--muted)}
+.topbar{
+ background:var(--surface);
+ color:var(--ink);
+ border-color:var(--line);
+ box-shadow:0 1px 0 var(--line),0 7px 24px #2636290b;
+}
+.topbar nav a{color:var(--muted);font-weight:600}
+.topbar nav a:hover,.topbar nav a.active{color:var(--brand-red)}
+.brand{color:var(--ink)}
+.brand small{color:var(--muted)}
+.top-actions .header-link{color:var(--ink)}
+.account-link{background:var(--brand-red);color:#fff;border-radius:999px;padding:10px 17px;font-weight:700}
+.mobile-menu{color:var(--ink)}
+.account-menu,.notification-panel{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift)}
+.account-menu a,.notification-item{color:var(--ink)}
+.account-menu a:hover,.notification-item:hover{background:var(--surface-soft)}
+.panel,.service-card,.founder-card,.review-card{
+ background:var(--surface);
+ color:var(--ink);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ box-shadow:var(--lift);
+}
+.panel{padding:clamp(16px,2.2vw,24px)}
+.panel h3{color:var(--ink)}
+.btn{
+ border-radius:999px;
+ min-height:44px;
+ padding:11px 18px;
+ font-weight:700;
+ letter-spacing:.01em;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--lift);filter:brightness(1.04)}
+.btn:active{transform:translateY(0)}
+.btn.primary,.primary{background:var(--brand-red);border-color:var(--brand-red);color:#fff}
+.btn.secondary,.secondary{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn.soft,.soft{background:var(--peach);color:var(--ink);border:1px solid transparent}
+.btn.danger,.danger{background:#fff0e8;color:#a3483c;border:1px solid #f1c9bd}
+.field{gap:8px}
+.field label{font-size:11px;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea,.toolbar select,.search{
+ min-height:44px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--surface);
+ color:var(--ink);
+ padding:11px 13px;
+}
+.field textarea{min-height:112px;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar select:focus,.search:focus-within{
+ border-color:var(--brand-red);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-red) 13%,transparent);
+ outline:0;
+}
+.toolbar{gap:12px}
+.chips{gap:9px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 15px;font-weight:600}
+.chip.active{background:var(--brand-red);color:#fff;border-color:var(--brand-red)}
+.book-grid{gap:18px}
+.book-card{
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:16px;
+ box-shadow:0 3px 12px #2636290a;
+ overflow:hidden;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.book-card:hover{transform:translateY(-4px);box-shadow:var(--lift);border-color:color-mix(in srgb,var(--brand-red) 35%,var(--line))}
+.book-card .cover{background:var(--surface-soft)}
+.book-card .cover img{transition:transform .35s ease}
+.book-card:hover .cover img{transform:scale(1.035)}
+.book-info{color:var(--ink)}
+.book-info h3{font:700 16px/1.3 "Playfair Display",Georgia,serif;color:var(--ink)}
+.book-info .author{color:var(--muted)}
+.book-info .category{color:var(--rust);font-weight:800}
+.book-prices{color:var(--muted)}
+.book-prices b{color:var(--brand-red)}
+.wish{box-shadow:0 2px 10px #0001}
+.empty{
+ grid-column:1/-1;
+ padding:clamp(28px,5vw,52px);
+ text-align:center;
+ border:1px dashed var(--line);
+ border-radius:var(--radius);
+ background:var(--surface-soft);
+ color:var(--muted);
+ line-height:1.7;
+}
+.page-layout{grid-template-columns:minmax(205px,245px) minmax(0,1fr);gap:24px;align-items:start}
+.side-panel{
+ position:sticky;
+ top:100px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ box-shadow:var(--lift);
+ padding:14px;
+}
+.side-panel h3{font-size:17px;color:var(--ink)}
+.side-panel a,.side-panel button{
+ border-radius:10px;
+ padding:11px 12px;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:600;
+}
+.side-panel a.active,.side-panel a:hover,.side-panel button:hover{background:var(--surface-soft);color:var(--brand-red)}
+.content-panel{min-width:0}
+.table-wrap{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.data-table{font-size:12px}
+.data-table th{background:var(--surface-soft);color:var(--muted);font-size:10px}
+.data-table th,.data-table td{padding:13px 14px}
+.data-table td{color:var(--ink)}
+.status{font-weight:700}
+.summary,.notice{background:var(--surface-soft);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.footer{background:var(--deep);color:#f4f0e7}
+.footer a{color:#e9e6db}
+.footer a:hover{color:var(--gold)}
+.footer .brand,.footer .brand small{color:#fff}
+.footer-main{gap:32px}
+.footer-bottom{border-color:#ffffff24}
+.toast{border-radius:12px;box-shadow:var(--lift)}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--lift)}
+.modal input,.modal select,.modal textarea{background:var(--surface);color:var(--ink)}
+/* Editorial home */
+.market-home{background:var(--surface);color:var(--ink);padding-bottom:clamp(34px,5vw,60px)}
+.market-hero{
+ max-width:1360px;
+ border-radius:0 0 24px 24px;
+ background:linear-gradient(112deg,#f5f0df 0%,#f1efdf 49%,#e4ebdf 100%);
+}
+.market-hero h1{color:#253629}
+.market-hero h1 em{color:#ad7047}
+.market-search{border-radius:14px}
+.market-search-button{border-radius:10px;background:#315d4c}
+.market-category{border-radius:14px}
+.market-shelf .book-card{border-radius:14px}
+.market-seller-banner{border-radius:20px;box-shadow:0 16px 38px #203a2e1a}
+.market-empty-catalogue{
+ max-width:1184px;
+ margin:32px auto 0;
+ padding:clamp(28px,5vw,52px);
+ text-align:center;
+ border:1px dashed #c9d2c3;
+ border-radius:20px;
+ background:linear-gradient(135deg,#f7f3e8,#edf1e8);
+}
+.market-empty-catalogue h2{font:700 clamp(25px,3vw,36px)/1.2 "Playfair Display",Georgia,serif;color:#263b2d;margin:10px 0}
+.market-empty-catalogue p{max-width:560px;margin:0 auto;color:#667366;font-size:14px;line-height:1.8}
+.market-empty-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.market-empty-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700}
+.market-empty-actions a:first-child{background:#315d4c;color:white}
+.market-empty-actions a:last-child{border:1px solid #cbd5c7;color:#315d4c;background:#fffdf8}
+.digital-library-banner,.subscription-info-hero{border-radius:20px}
+.digital-library-catalogue{padding-inline:clamp(16px,3vw,28px)}
+.digital-library-empty{max-width:100%;min-height:170px;display:grid;place-content:center}
+/* Dark theme surfaces */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #app{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .account-menu,
+:root[data-theme="dark"] .notification-panel,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .founder-card,
+:root[data-theme="dark"] .review-card,
+:root[data-theme="dark"] .book-card,
+:root[data-theme="dark"] .side-panel,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .modal{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .market-home{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .market-hero{background:linear-gradient(112deg,#202c24,#26372b)}
+:root[data-theme="dark"] .market-hero h1,
+:root[data-theme="dark"] .market-category-head h2,
+:root[data-theme="dark"] .market-shelf-head h2{color:var(--ink)}
+:root[data-theme="dark"] .market-hero-copy>p,
+:root[data-theme="dark"] .market-category>span:last-child{color:var(--muted)}
+:root[data-theme="dark"] .market-category{background:var(--surface-soft);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .market-empty-catalogue{background:var(--surface-soft);border-color:var(--line)}
+:root[data-theme="dark"] .market-empty-catalogue h2,
+:root[data-theme="dark"] .market-empty-catalogue p{color:var(--ink)}
+:root[data-theme="dark"] .market-empty-actions a:last-child{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .digital-library-page{background:var(--paper)}
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .toolbar select,
+:root[data-theme="dark"] .search{background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .data-table th{background:var(--surface-soft)}
+:root[data-theme="dark"] .summary,
+:root[data-theme="dark"] .notice,
+:root[data-theme="dark"] .empty{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}
+@media(max-width:900px){
+ .page-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}
+ .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .container{padding:28px 16px 42px}
+ .page-layout{grid-template-columns:1fr;gap:16px}
+ .side-panel{position:relative;top:auto;display:flex;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+ .side-panel h3{display:none}
+ .side-panel a,.side-panel button{flex:0 0 auto;width:auto}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .book-card{border-radius:13px}
+ .book-card .cover{height:165px}
+ .book-info{padding:11px}
+ .book-info h3{font-size:14px}
+ .panel{padding:16px}
+ .market-hero{border-radius:0 0 18px 18px}
+ .market-category-wrap,.market-shelf{padding-left:16px;padding-right:16px}
+ .market-empty-catalogue{margin:24px 16px 0;padding:28px 18px}
+ .market-seller-banner{margin-inline:16px}
+ .digital-library-banner{margin-inline:12px;border-radius:16px;min-height:360px}
+ .digital-library-section-head{align-items:flex-start;flex-direction:column}
+ .mobile-app-nav{background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 26px #00000012}
+ .mobile-app-nav a{color:var(--muted)}
+ .mobile-app-nav a.active{color:var(--brand-red)}
+ .footer-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .book-card .cover{height:145px}
+ .book-info{padding:9px}
+ .book-info h3{font-size:13px}
+ .book-prices{font-size:9px}
+ .card-actions{gap:6px}
+ .card-actions .btn{min-height:38px;padding:8px 9px;font-size:10px}
+ .market-categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .market-category{min-height:78px}
+ .footer-main{grid-template-columns:1fr}
+ .footer-main>div:first-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
