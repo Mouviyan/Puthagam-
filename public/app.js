@@ -154,6 +154,7 @@ function adminWorkspace(section='overview'){
  temp.innerHTML=admin();
  const root=temp.firstElementChild;
  if(!root||!isAdmin())return temp.innerHTML;
+ root.classList.add('admin-dashboard');
  const panels=[...root.querySelectorAll(':scope > section.panel')];
  const keys=['listings','approvals','rental-tracking','purchase-tracking','reviews','publishing'];
  const labels=['Book listings','Rental approvals','Rental tracking','Purchase tracking','Ratings & reviews','Publishing approvals'];
