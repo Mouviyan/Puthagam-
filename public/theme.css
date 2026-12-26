@@ -21,7 +21,7 @@
  --muted:#aeb9af;
  --paper:#151d18;
  --cream:#202c24;
- --brand-red:#a7c8ad;
+ --brand-red:#477c5e;
  --deep:#101713;
  --peach:#46342d;
  --line:#354239;
@@ -284,4 +284,45 @@ button,input,select,textarea{font:inherit}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Focused dark-mode and tracking readability refinements */
+:root[data-theme="dark"] .amazon-tracking-intro h2,
+:root[data-theme="dark"] .amazon-order-meta b,
+:root[data-theme="dark"] .amazon-order-book-info h3,
+:root[data-theme="dark"] .amazon-shipment-current strong,
+:root[data-theme="dark"] .amazon-shipment-timeline h4,
+:root[data-theme="dark"] .amazon-shipment-event b{color:var(--ink)}
+:root[data-theme="dark"] .amazon-tracking-intro p,
+:root[data-theme="dark"] .amazon-order-meta span,
+:root[data-theme="dark"] .amazon-order-book-info p,
+:root[data-theme="dark"] .amazon-shipment-current>span,
+:root[data-theme="dark"] .amazon-shipment-current small,
+:root[data-theme="dark"] .amazon-shipment-event p,
+:root[data-theme="dark"] .amazon-shipment-event span:not(.amazon-event-dot){color:var(--muted)}
+:root[data-theme="dark"] .amazon-order-card{background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .amazon-order-meta{background:var(--surface-soft);border-color:var(--line)}
+:root[data-theme="dark"] .amazon-order-icon{background:var(--surface-soft);border-color:var(--line)}
+:root[data-theme="dark"] .amazon-shipment-current{background:var(--surface-soft);border-color:var(--line)}
+:root[data-theme="dark"] .amazon-shipment-event:not(:last-child):before{background:var(--line)}
+:root[data-theme="dark"] .amazon-event-dot{background:var(--surface);border-color:var(--muted)}
+:root[data-theme="dark"] .amazon-shipment-event.latest .amazon-event-dot{background:#477c5e;border-color:#78b28b;box-shadow:0 0 0 3px #477c5e35}
+:root[data-theme="dark"] .amazon-tracking-intro>span{background:var(--surface-soft);color:var(--muted)}
+.amazon-shipment-details{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);overflow:hidden}
+.amazon-shipment-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:13px 15px;color:var(--ink);font-size:12px;font-weight:750}
+.amazon-shipment-details>summary::-webkit-details-marker{display:none}
+.amazon-shipment-details>summary:after{content:"＋";font-size:16px;color:var(--rust)}
+.amazon-shipment-details[open]>summary:after{content:"−"}
+.amazon-shipment-details>summary span{margin-left:auto;color:var(--muted);font-size:10px;font-weight:600}
+.amazon-shipment-details .amazon-shipment-timeline{margin:0;padding:16px 16px 2px;border-top:1px solid var(--line);background:var(--surface)}
+.amazon-shipment-details .amazon-shipment-timeline h4{color:var(--ink)}
+.rent-action,.btn.rent-action{background:#b94343!important;border:1px solid #a93636!important;color:#fff!important}
+.rent-action:hover,.btn.rent-action:hover{background:#a93636!important;filter:brightness(1.06)}
+.rent-action:disabled,.btn.rent-action:disabled{opacity:.48;cursor:not-allowed}
+:root[data-theme="dark"] .rent-action,:root[data-theme="dark"] .btn.rent-action{background:#c94f4f!important;border-color:#dc6666!important;color:#fff!important}
+@media(max-width:600px){
+ .amazon-order-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ .amazon-order-body{padding:15px 12px}
+ .amazon-shipment-details>summary{padding:12px}
 }
