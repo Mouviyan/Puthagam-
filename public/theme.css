@@ -10,6 +10,7 @@
  --line:#E5D4C5;
  --rust:#F09062;
  --gold:#D9A85F;
+ --tertiary-green:#315D4C;
  --surface:#FFFEFA;
  --surface-soft:#F6E9DC;
  --radius:16px;
@@ -27,6 +28,7 @@
  --line:#493B3B;
  --rust:#F09062;
  --gold:#D9A85F;
+ --tertiary-green:#8FB49A;
  --surface:#242124;
  --surface-soft:#302A2D;
  --lift:0 3px 10px #0003,0 16px 38px #0004;
@@ -325,4 +327,20 @@ button,input,select,textarea{font:inherit}
  .amazon-order-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
  .amazon-order-body{padding:15px 12px}
  .amazon-shipment-details>summary{padding:12px}
+}
+
+
+/* Tertiary forest-green accents — supportive, never dominant */
+.status:not(.pending):not(.cancelled){
+ background:color-mix(in srgb,var(--tertiary-green) 13%,var(--surface));
+ color:var(--tertiary-green);
+ border:1px solid color-mix(in srgb,var(--tertiary-green) 28%,var(--line));
+}
+.market-seller-banner{
+ border-left:4px solid var(--tertiary-green);
+}
+:root[data-theme="dark"] .status:not(.pending):not(.cancelled){
+ background:color-mix(in srgb,var(--tertiary-green) 18%,var(--surface));
+ color:var(--tertiary-green);
+ border-color:color-mix(in srgb,var(--tertiary-green) 38%,var(--line));
 }
