@@ -344,3 +344,19 @@ button,input,select,textarea{font:inherit}
  color:var(--tertiary-green);
  border-color:color-mix(in srgb,var(--tertiary-green) 38%,var(--line));
 }
+
+
+/* Physical book print-material selection */
+.print-options-modal{max-width:720px;margin-inline:auto}
+.print-options-modal .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.print-estimate{display:grid;gap:8px;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);color:var(--ink);font-size:13px}
+.print-estimate>div,.print-book-total{display:flex;justify-content:space-between;gap:14px}
+.print-estimate-total{padding-top:10px;border-top:1px solid var(--line);font-weight:800}
+.print-book-total{padding:8px 2px;color:var(--muted);font-size:13px}
+.print-book-total b{color:var(--ink)}
+.print-book-grand{margin:4px 0 14px;padding:13px;border-radius:12px;background:var(--peach);color:var(--ink);font-weight:800}
+.print-book-grand b{color:var(--brand-red);font-size:18px}
+.print-options-modal form>.btn{margin:6px 8px 0 0}
+.data-table td small{display:block;margin-top:4px;line-height:1.5}
+@media(max-width:560px){.print-options-modal .form-grid{grid-template-columns:1fr}.print-options-modal{padding:2px}}
+:root[data-theme="dark"] .print-book-grand{background:var(--surface-soft)}
